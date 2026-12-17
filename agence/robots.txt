@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /merci.html
 
-Sitemap: https://admirable-babka-d81ef6.netlify.app/sitemap.xml
+Sitemap: https://firexcorn.github.io/mes-sites/agence/sitemap.xml
