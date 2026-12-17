@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freefall, style B : orange, la chute (maquette)</title>
+<meta name="description" content="Freefall, agent voix et écran open source pour Mac. Lâchez la souris, parlez-lui. Maquette non officielle, style B.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../img/icon-64.png">
+<link rel="preload" href="../fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Big Shoulders";src:url(../fonts/bigshoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--or:#F0602F;--ink:#1A0B05;--night:#150906;--cream:#FFE9DD;--line:#1A0B05;--pad:clamp(20px,5vw,72px);--curve:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--or);color:var(--ink);font:400 18px/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:var(--or);padding:12px 16px;z-index:9}.skip:focus{top:16px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.disp{font-family:"Big Shoulders",Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;background:var(--ink);color:var(--or);font-weight:700;text-decoration:none;transition:transform 140ms var(--curve)}
+.btn:active{transform:scale(.97)}
+@media (hover:hover){.btn:hover{background:#000}}
+
+header{display:flex;align-items:center;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:900 26px "Big Shoulders",sans-serif;text-transform:uppercase;text-decoration:none}
+.logo svg{width:22px;height:22px;rotate:45deg}
+header nav{margin-left:auto;display:flex;align-items:center;gap:24px}
+header nav a:not(.btn){padding:12px 0}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:520px){header nav a:not(.btn){display:none}}
+
+/* ouverture : le titre tient tout l'écran */
+.top{min-height:calc(100svh - 82px);display:grid;grid-template-rows:1fr auto;padding:clamp(24px,4vw,48px) var(--pad)}
+.top h1{font-size:clamp(84px,22vw,340px);align-self:center}
+.top h1 span{display:block}
+.top h1 .r{padding-left:18vw}
+.top .foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+.top .foot p{max-width:46ch;font-size:clamp(18px,1.5vw,21px)}
+
+/* la chute : une ligne verticale, la goutte descend avec la page */
+.fall{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);padding-top:40px;padding-bottom:120px}
+.axis{grid-column:2;grid-row:1 / span 6;justify-self:center;width:2px;background:var(--line)}
+.axis svg{position:sticky;top:46vh;display:block;width:40px;height:40px;margin-left:-19px;rotate:45deg;animation:wob 2.4s ease-in-out infinite alternate}
+@keyframes wob{to{translate:0 10px}}
+.blk{padding:40px 0;max-width:520px}
+.blk.l{grid-column:1;justify-self:end;text-align:right}
+.blk.r{grid-column:3}
+.blk:nth-of-type(1){grid-row:1 / span 2}.blk:nth-of-type(2){grid-row:2 / span 2}.blk:nth-of-type(3){grid-row:3 / span 2}.blk:nth-of-type(4){grid-row:4 / span 2}.blk:nth-of-type(5){grid-row:5 / span 2}
+.blk h2{font-size:clamp(44px,5.4vw,84px);margin-bottom:16px}
+.blk p+p{margin-top:12px}
+.phr{list-style:none;padding:0;margin-top:20px;border-top:1px solid var(--line)}
+.phr li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgb(26 11 5 / .35)}
+.blk.l .phr li{flex-direction:row-reverse}
+.big{font:900 clamp(96px,12vw,180px)/.8 "Big Shoulders",sans-serif;margin-bottom:12px}
+.src{font-size:16px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:20px;text-align:left}
+.modes div{background:var(--or);padding:16px}
+.modes b{display:block;font:900 26px/1 "Big Shoulders",sans-serif;text-transform:uppercase;margin-bottom:6px}
+.modes p{font-size:16px}
+@media (max-width:820px){
+  .fall{grid-template-columns:32px minmax(0,1fr)}
+  .axis{grid-column:1;justify-self:start;margin-left:14px}
+  .blk.l,.blk.r{grid-column:2;grid-row:auto!important;justify-self:start;text-align:left;padding:36px 0 36px 16px}
+  .blk.l .phr li{flex-direction:row}
+}
+@media (max-width:420px){.modes{grid-template-columns:minmax(0,1fr)}}
+
+/* le parachute : bande noire */
+.net{background:var(--night);color:var(--cream);padding:clamp(72px,10vw,140px) 0}
+.net h2{font-size:clamp(64px,11vw,180px);color:var(--or)}
+.net .lead{max-width:44ch;margin-top:20px;font-size:clamp(18px,1.6vw,22px)}
+.cords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin-top:56px;border-top:1px solid var(--or)}
+.cords li{list-style:none;padding:28px 28px 28px 0;border-bottom:1px solid #4a2a1e}
+.cords li:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid #4a2a1e}
+.cords b{display:block;font:900 30px/1 "Big Shoulders",sans-serif;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.cords p{color:#f8dccf;font-size:18px}
+@media (max-width:880px){.cords{grid-template-columns:minmax(0,1fr)}.cords li,.cords li:not(:nth-child(3n+1)){padding:22px 0;border-left:0}}
+
+/* atterrissage */
+.land{padding-top:clamp(72px,10vw,140px);padding-bottom:clamp(48px,6vw,80px);text-align:center}
+.land h2{font-size:clamp(44px,14vw,220px)}
+.land .splash{width:64px;height:64px;margin:0 auto 24px;display:block;rotate:45deg}
+.cmd{display:flex;align-items:center;gap:12px;max-width:760px;margin:40px auto 0;background:var(--ink);color:var(--cream);padding:10px 10px 10px 18px;text-align:left}
+.cmd code{flex:1;overflow-x:auto;white-space:nowrap;padding:8px 0}
+.copy{flex:none;min-height:44px;min-width:84px;border:1.5px solid var(--or);background:none;color:var(--or);font:700 14px "Instrument Sans",sans-serif;cursor:pointer}
+.land .note{margin:16px auto 0;max-width:56ch}
+.land ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:28px;font-weight:700}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{display:inline-block;padding:10px 0;margin-right:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="0 0 40 40"><path d="M3 3 26.5 9.6A14 14 0 1 1 9.6 26.5Z" fill="#1A0B05"/><ellipse cx="17" cy="17" rx="6" ry="3.6" transform="rotate(-45 17 17)" fill="#fff" opacity=".25"/></symbol></svg>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./"><svg aria-hidden="true"><use href="#g"/></svg>Freefall</a>
+    <nav aria-label="Navigation principale"><a href="https://github.com/walidboulanouar/freefall">GitHub</a><a class="btn" href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">Télécharger pour Mac</a></nav>
+  </header>
+</div>
+<main id="contenu">
+  <section class="top" aria-labelledby="titre">
+    <h1 id="titre" class="disp"><span>Lâchez</span><span class="r">la souris.</span></h1>
+    <div class="foot">
+      <p>Freefall est un agent voix et écran pour Mac, gratuit et open source. Vous maintenez un raccourci, vous dites ce que vous voulez, il le fait dans vos apps.</p>
+      <a class="btn" href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">Télécharger pour Mac</a>
+    </div>
+  </section>
+
+  <section class="wrap fall" aria-label="Comment il travaille">
+    <div class="axis" aria-hidden="true"><svg><use href="#g"/></svg></div>
+    <article class="blk l">
+      <h2 class="disp">Maintenez ⌃&nbsp;Espace, parlez</h2>
+      <p>Le micro n'est ouvert que pendant que le raccourci est maintenu. Vous relâchez, il agit.</p>
+    </article>
+    <article class="blk r">
+      <h2 class="disp">Les ordres simples partent sans modèle</h2>
+      <p>Il reconnaît ces phrases lui-même, sans clé ni réseau. Elles passent quand même par la barrière de sécurité.</p>
+      <ul class="phr">
+        <li><b>scroll down</b><span>fait défiler vers le bas</span></li>
+        <li><b>next tab</b><span>passe à l'onglet suivant</span></li>
+        <li><b>open Safari</b><span>ouvre une app</span></li>
+        <li><b>again</b><span>refait le dernier défilement</span></li>
+      </ul>
+    </article>
+    <article class="blk l">
+      <p class="big">23&nbsp;ms</p>
+      <h2 class="disp">Il agit pendant que vous parlez encore</h2>
+      <p>Médiane entre le relâchement des touches et la première action, pour un ordre instantané&nbsp;: 20 essais hors ligne sur un M1 Pro, avec une app simulée.</p>
+      <p class="src">Source&nbsp;: <a href="https://github.com/walidboulanouar/freefall/blob/main/BENCHMARKS.md">BENCHMARKS.md</a></p>
+    </article>
+    <article class="blk r">
+      <h2 class="disp">Quatre modes</h2>
+      <p>Selon ce que vous lui laissez faire.</p>
+      <div class="modes">
+        <div><b>Dry-run</b><p>Il montre où il agirait. Il ne clique sur rien.</p></div>
+        <div><b>Background</b><p>Par défaut. Il travaille dans l'app ciblée, votre pointeur ne bouge jamais.</p></div>
+        <div><b>Drive</b><p>Vraie souris, vrai clavier. À autoriser dans les réglages.</p></div>
+        <div><b>Guide</b><p>Il explique, pointe, entoure. Il ne clique ni ne tape jamais.</p></div>
+      </div>
+    </article>
+    <article class="blk l">
+      <h2 class="disp">Avec le modèle de votre choix</h2>
+      <p>OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, un modèle local avec Ollama, LM Studio ou vLLM, ou votre forfait ChatGPT. Les clés sont lues au moment de l'appel et jamais écrites sur le disque.</p>
+    </article>
+  </section>
+
+  <section class="net" aria-labelledby="t-net">
+    <div class="wrap">
+      <h2 id="t-net" class="disp">Le parachute</h2>
+      <p class="lead">Ce qui le retient avant qu'il fasse une bêtise.</p>
+      <ul class="cords">
+        <li><b>Il demande avant</b><p>Avant d'envoyer, de supprimer, de payer ou de saisir un mot de passe&nbsp;: un compte à rebours, avec Annuler et Maintenant.</p></li>
+        <li><b>Échap deux fois</b><p>En moins d'une seconde, tout s'arrête. Toucher la souris ou le clavier le met en pause.</p></li>
+        <li><b>Un premier essai à blanc</b><p>Le premier lancement est un dry-run&nbsp;: il montre où il cliquerait, sans rien toucher.</p></li>
+        <li><b>Les clés au trousseau</b><p>Données au seul processus local, jamais sur le réseau ni dans un journal.</p></li>
+        <li><b>La voix sur le Mac</b><p>Avec une transcription locale (Parakeet, Canary, Whisper), l'audio ne sort pas.</p></li>
+        <li><b>Un mode privé</b><p>Seule l'app choisie est capturée, le reste est masqué. Les mots de passe ne sont jamais lus.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="land wrap" aria-labelledby="t-land">
+    <svg class="splash" aria-hidden="true"><use href="#g"/></svg>
+    <h2 id="t-land" class="disp">Atterrissage</h2>
+    <div class="cmd"><code id="c1">curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh</code><button class="copy" data-copy="c1">Copier</button></div>
+    <p class="note">Le script vérifie l'empreinte SHA-256 avant d'installer, sans sudo. Ou prenez l'<a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">image disque</a>.</p>
+    <ul><li>macOS 14 ou plus, puce Apple</li><li>Licence MIT</li><li>Gratuit, vous payez votre modèle</li></ul>
+  </section>
+</main>
+<div class="wrap"><footer><p>Maquette non officielle, style B. Site officiel&nbsp;: <a href="https://freefall.run">freefall.run</a></p><nav aria-label="Pied de page"><a href="../">Les trois styles</a><a href="../../mentions-legales.html">Mentions légales</a><a href="../../confidentialite.html">Confidentialité</a></nav></footer></div>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='Copié'}catch{b.textContent='Échec'}setTimeout(()=>b.textContent='Copier',1800)});
+</script>
+</body>
+</html>

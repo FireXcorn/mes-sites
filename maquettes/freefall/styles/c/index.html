@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freefall, style C : gris alu, le raccourci (maquette)</title>
+<meta name="description" content="Freefall, agent voix et écran open source pour Mac : maintenez ⌃ Espace, parlez, relâchez. Maquette non officielle, style C.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../img/icon-64.png">
+<link rel="preload" href="../fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Anybody";src:url(../fonts/anybody.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Onest";src:url(../fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--alu:#E2E5E9;--alu2:#D0D5DB;--ink:#141414;--mute:#55554F;--key:#1B1B1B;--lime:#C6EE3A;--drop:#F0602F;--pad:clamp(20px,5vw,72px);--curve:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--alu);color:var(--ink);font:400 18px/1.55 "Onest",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:#fff;padding:12px 16px;z-index:9}.skip:focus{top:16px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.disp{font-family:"Anybody",sans-serif;font-weight:850;letter-spacing:-.03em;line-height:.95}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;box-shadow:0 4px 0 #000;transition:transform 120ms var(--curve),box-shadow 120ms var(--curve)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+@media (hover:hover){.btn:hover{background:#000}}
+
+/* une touche de clavier : face claire, socle sombre, elle s'enfonce */
+.kc{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 .5em;border-radius:.28em;background:var(--key);color:#fff;font:600 .8em/1 "Onest",sans-serif;box-shadow:0 .14em 0 #000;vertical-align:.1em}
+
+header{display:flex;align-items:center;gap:24px;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;font:850 22px "Anybody",sans-serif;letter-spacing:-.03em;text-decoration:none}
+.logo svg{width:24px;height:24px}
+header nav{margin-left:auto;display:flex;align-items:center;gap:24px}
+header nav a:not(.btn){padding:12px 0}
+header .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:520px){header nav a:not(.btn){display:none}}
+
+/* ouverture : la démo est le héros */
+.hero{padding:clamp(32px,5vw,72px) 0 clamp(64px,8vw,120px);text-align:center}
+.hero h1{font-size:clamp(44px,7.4vw,118px)}
+.hero h1 span{display:block}
+.board{margin:clamp(40px,6vw,72px) auto 0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,1.6vw,20px)}
+.cap{all:unset;box-sizing:border-box;display:grid;place-items:center;height:clamp(84px,11vw,150px);border-radius:clamp(14px,1.6vw,22px);background:var(--key);color:#fff;font:600 clamp(18px,2vw,26px) "Onest",sans-serif;box-shadow:0 clamp(8px,1vw,14px) 0 #000,0 30px 40px -24px rgb(0 0 0 / .5);transition:transform 90ms var(--curve),box-shadow 90ms var(--curve),background-color 160ms}
+.cap.ctrl{width:clamp(84px,11vw,150px);font-family:"Apple Symbols","Segoe UI Symbol",system-ui,sans-serif;font-size:clamp(28px,3vw,40px)}
+.cap.space{width:min(58vw,640px);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.board.down .cap{transform:translateY(clamp(6px,.8vw,11px));box-shadow:0 2px 0 #000,0 12px 20px -16px rgb(0 0 0 / .5)}
+.board.down .cap.space{background:var(--lime);color:var(--ink)}
+.cap.space:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.hint{margin-top:22px;color:var(--mute);font-size:16px}
+.out{max-width:720px;margin:28px auto 0;min-height:136px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);text-align:left;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.out>div{padding:14px 18px}
+.out>div+div{border-left:1px solid var(--ink)}
+@media (max-width:640px){.out>div+div{border-left:0;border-top:1px solid #9aa1aa}}
+.out h2{font:600 14px "Onest",sans-serif;color:var(--mute);margin-bottom:6px}
+.said{font-size:19px;min-height:1.6em}
+.said:empty::before{content:"…";color:#9a9a94}
+.log{list-style:none;padding:0;font:15px/1.8 ui-monospace,Menlo,Consolas,monospace}
+.log li{opacity:0;transform:translateY(4px);transition:opacity 220ms var(--curve),transform 220ms var(--curve)}
+.log li.on{opacity:1;transform:none}
+.log b{font-weight:700}
+.log .ok{color:#2c7a1f}
+.hero .lead{max-width:52ch;margin:40px auto 0;font-size:clamp(18px,1.5vw,21px)}
+.hero .act{margin-top:24px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.hero .act a:not(.btn){padding:12px 0}
+@media (max-width:640px){.out{grid-template-columns:minmax(0,1fr)}.cap.ctrl{display:none}.cap.space{width:86vw}}
+
+/* défilement horizontal : la page descend, les panneaux glissent */
+.hz{background:var(--ink);color:#f2f2ee}
+.hz .pin{padding:clamp(64px,8vw,110px) 0}
+.hz h2.t{font-size:clamp(36px,5vw,72px);padding:0 var(--pad);max-width:1320px;margin:0 auto}
+.track{display:flex;gap:20px;padding:40px var(--pad) 0;overflow-x:auto;scroll-snap-type:x mandatory}
+.panel{flex:none;width:min(78vw,460px);min-height:360px;background:#222;border-radius:22px;padding:28px;display:flex;flex-direction:column;scroll-snap-align:start}
+.panel h3{font:850 clamp(26px,2.4vw,34px)/1.05 "Anybody",sans-serif;letter-spacing:-.02em;margin-bottom:14px}
+.panel p{color:#deded8}
+.panel .num{font:850 clamp(72px,8vw,120px)/.9 "Anybody",sans-serif;color:var(--lime);letter-spacing:-.04em;margin-bottom:10px}
+.panel .foot{margin-top:auto;padding-top:16px;font-size:16px;color:#cfcfc8}
+.panel ul{list-style:none;padding:0;margin-top:auto}
+.panel li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #3a3a37;font-size:16px}
+.panel li span{color:#cfcfc8;text-align:right}
+.panel code{color:var(--lime)}
+.js .hz.pinned{height:var(--h)}
+.js .hz.pinned .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.js .hz.pinned .track{overflow:visible;scroll-snap-type:none;will-change:transform}
+
+/* les touches de secours */
+.esc{padding:clamp(72px,10vw,140px) 0}
+.esc .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.esc .keys{display:flex;gap:14px}
+.esc .keys span{display:grid;place-items:center;width:clamp(84px,9vw,124px);aspect-ratio:1;border-radius:18px;background:var(--key);color:#fff;font:600 22px "Onest",sans-serif;box-shadow:0 10px 0 #000}
+.esc h2{font-size:clamp(36px,5vw,76px)}
+.esc .top p{margin-top:14px;max-width:46ch;color:var(--mute)}
+.rows{list-style:none;padding:0;margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rows li{background:#fff;border-radius:16px;padding:22px}
+.rows b{display:block;font:850 22px/1.1 "Anybody",sans-serif;letter-spacing:-.02em;margin-bottom:8px}
+.rows p{color:var(--mute);font-size:16px}
+@media (max-width:820px){.esc .top{grid-template-columns:minmax(0,1fr)}.rows{grid-template-columns:minmax(0,1fr)}}
+
+/* installer */
+.get{background:var(--alu2);padding:clamp(72px,10vw,130px) 0}
+.get .row{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:end}
+.get h2{font-size:clamp(40px,6vw,92px)}
+.get .facts{list-style:none;padding:0}
+.get .facts li{padding:12px 0;border-bottom:1px solid #b3bac3}
+.term{margin-top:40px;background:var(--key);color:#eaeae4;border-radius:18px;overflow:hidden;box-shadow:0 10px 0 #000}
+.term .line{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 18px}
+.term code{flex:1;overflow-x:auto;white-space:nowrap;padding:6px 0}
+.term code::before{content:"$ ";color:var(--lime)}
+.copy{flex:none;min-height:44px;min-width:84px;border:0;border-radius:10px;background:var(--lime);color:var(--ink);font:700 14px "Onest",sans-serif;cursor:pointer;transition:transform 120ms var(--curve)}
+.copy:active{transform:scale(.96)}
+.get .note{margin-top:14px;color:var(--mute)}
+@media (max-width:820px){.get .row{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px 0 40px;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{display:inline-block;padding:10px 0;margin-right:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.className='js'</script>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 3 26.5 9.6A14 14 0 1 1 9.6 26.5Z" fill="#F0602F"/></svg>Freefall</a>
+    <nav aria-label="Navigation principale"><a href="https://github.com/walidboulanouar/freefall">GitHub</a><a class="btn" href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">Télécharger pour Mac</a></nav>
+  </header>
+</div>
+<main id="contenu">
+  <section class="hero wrap" aria-labelledby="titre">
+    <h1 id="titre" class="disp"><span>Maintenez. Parlez.</span><span>Relâchez, il agit.</span></h1>
+    <div class="board">
+      <span class="cap ctrl" aria-hidden="true">⌃</span>
+      <button class="cap space" type="button" aria-describedby="hint">Espace</button>
+    </div>
+    <p class="hint" id="hint">Essayez&nbsp;: maintenez la touche, puis relâchez. Simulation dans votre navigateur, sans micro.</p>
+    <div class="out" aria-live="polite">
+      <div><h2>Vous dites</h2><p class="said"></p></div>
+      <div><h2>Il fait</h2><ol class="log"><li><b>click</b> champ de recherche</li><li><b>type</b> "Jev"</li><li><b>press</b> return</li><li class="ok">Jev Lindqvist, trouvé</li></ol></div>
+    </div>
+    <p class="lead">Freefall est un agent voix et écran pour Mac, gratuit et open source. Il regarde l'écran et agit dans vos apps, avec le modèle de votre choix.</p>
+    <div class="act"><a class="btn" href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">Télécharger pour Mac</a><a href="https://github.com/walidboulanouar/freefall">Voir le code</a></div>
+  </section>
+
+  <section class="hz" aria-labelledby="t-hz">
+    <div class="pin">
+      <h2 id="t-hz" class="t disp">Ce qui se passe derrière la touche</h2>
+      <div class="track">
+        <article class="panel"><h3>Les ordres simples partent seuls</h3><p>Il reconnaît ces phrases sans modèle, sans clé ni réseau.</p>
+          <ul><li><code>scroll down</code><span>défiler</span></li><li><code>next tab</code><span>onglet suivant</span></li><li><code>open Safari</code><span>ouvrir une app</span></li></ul></article>
+        <article class="panel"><p class="num">23&nbsp;ms</p><h3>Avant la première action</h3><p>Médiane entre le relâchement des touches et la première action, pour un ordre instantané.</p><p class="foot">20 essais hors ligne, M1 Pro, app simulée. Source&nbsp;: <a href="https://github.com/walidboulanouar/freefall/blob/main/BENCHMARKS.md">BENCHMARKS.md</a></p></article>
+        <article class="panel"><h3>Il agit pendant que vous parlez</h3><p>L'écran arrive en continu, dès qu'il change. Le modèle écrit une commande par ligne, et chaque ligne part dès qu'elle est complète.</p></article>
+        <article class="panel"><h3>Quatre modes</h3><p>Selon ce que vous lui laissez faire.</p>
+          <ul><li>Background<span>par défaut, pointeur intact</span></li><li>Dry-run<span>montre, ne clique pas</span></li><li>Drive<span>vraie souris, vrai clavier</span></li><li>Guide<span>explique et pointe</span></li></ul></article>
+        <article class="panel"><h3>Le modèle que vous voulez</h3><p>OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, un modèle local avec Ollama, LM Studio ou vLLM, ou votre forfait ChatGPT.</p><p class="foot">Les clés restent au trousseau, jamais écrites sur le disque.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="esc wrap" aria-labelledby="t-esc">
+    <div class="top">
+      <div class="keys" aria-hidden="true"><span>esc</span><span>esc</span></div>
+      <div><h2 id="t-esc" class="disp">Deux fois, et tout s'arrête.</h2><p>Échap deux fois en moins d'une seconde arrête tout. Toucher la souris ou le clavier le met en pause.</p></div>
+    </div>
+    <ul class="rows">
+      <li><b>Il demande avant</b><p>Avant d'envoyer, de supprimer, de payer ou de saisir un mot de passe&nbsp;: compte à rebours, avec Annuler et Maintenant.</p></li>
+      <li><b>Un premier essai à blanc</b><p>Le premier lancement est un dry-run&nbsp;: il montre où il cliquerait, sans rien toucher.</p></li>
+      <li><b>Votre voix sur le Mac</b><p>Avec une transcription locale (Parakeet, Canary, Whisper), l'audio ne sort pas. En mode privé, seule l'app choisie est capturée.</p></li>
+    </ul>
+  </section>
+
+  <section class="get" aria-labelledby="t-get">
+    <div class="wrap">
+      <div class="row">
+        <h2 id="t-get" class="disp">Une ligne dans le Terminal.</h2>
+        <ul class="facts"><li>macOS 14 ou plus, puce Apple</li><li>Licence MIT, sans compte</li><li>Gratuit, vous payez seulement votre modèle</li></ul>
+      </div>
+      <div class="term"><div class="line"><code id="c1">curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh</code><button class="copy" data-copy="c1">Copier</button></div></div>
+      <p class="note">Le script vérifie l'empreinte SHA-256 avant d'installer, sans sudo. Ou prenez l'<a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">image disque</a>.</p>
+    </div>
+  </section>
+</main>
+<div class="wrap"><footer><p>Maquette non officielle, style C. Site officiel&nbsp;: <a href="https://freefall.run">freefall.run</a></p><nav aria-label="Pied de page"><a href="../">Les trois styles</a><a href="../../mentions-legales.html">Mentions légales</a><a href="../../confidentialite.html">Confidentialité</a></nav></footer></div>
+<script>
+// démo : maintenir la touche fait « entendre » la phrase, relâcher déroule le plan
+const board=document.querySelector('.board'),key=board.querySelector('.space'),said=document.querySelector('.said'),steps=[...document.querySelectorAll('.log li')];
+const words="« cherche Jev dans l'annuaire »".split(' ');
+let held=false,timers=[];
+const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+function press(){if(held)return;held=true;clear();board.classList.add('down');said.textContent='';steps.forEach(s=>s.classList.remove('on'));
+  words.forEach((w,i)=>timers.push(setTimeout(()=>said.textContent=words.slice(0,i+1).join(' '),180*(i+1))))}
+function release(){if(!held)return;held=false;clear();board.classList.remove('down');said.textContent=words.join(' ');
+  steps.forEach((s,i)=>timers.push(setTimeout(()=>s.classList.add('on'),260*(i+1))))}
+key.addEventListener('pointerdown',e=>{key.setPointerCapture(e.pointerId);press()});
+key.addEventListener('pointerup',release);key.addEventListener('pointercancel',release);
+key.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)press()}});
+key.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')release()});
+key.addEventListener('click',e=>{if(e.detail===0&&!held){press();setTimeout(release,900)}}); // lecteurs d'écran : un clic simple joue la démo
+
+// panneaux : la section reste fixe et glisse à l'horizontale, seulement sur grand écran avec mouvement permis
+const hz=document.querySelector('.hz'),track=hz.querySelector('.track');
+const mq=matchMedia('(min-width:821px) and (prefers-reduced-motion:no-preference)');
+function layout(){
+  hz.classList.toggle('pinned',mq.matches);track.style.transform='';
+  if(!mq.matches)return;
+  const dist=Math.max(0,track.scrollWidth-innerWidth);
+  hz.style.setProperty('--h',innerHeight+dist+'px');hz.dataset.dist=dist;scroll();
+}
+function scroll(){
+  if(!mq.matches)return;
+  const r=hz.getBoundingClientRect(),d=+hz.dataset.dist,p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1)));
+  track.style.transform=`translateX(${-p*d}px)`;
+}
+addEventListener('scroll',scroll,{passive:true});addEventListener('resize',layout);mq.addEventListener('change',layout);
+document.fonts.ready.then(layout);layout();
+
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='Copié'}catch{b.textContent='Échec'}setTimeout(()=>b.textContent='Copier',1800)});
+</script>
+</body>
+</html>

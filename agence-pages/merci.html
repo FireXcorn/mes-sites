@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merci, Agence Web</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4ece1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/mes-sites/agence-pages/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* same look as the home page: sand, brown, terracotta, Fraunces titles (absolute paths: the 404 is served at any URL) */
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 600;font-display:swap;src:url(/mes-sites/agence-pages/fonts/inter-tight-latin.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:500 600;font-display:optional;src:url(/mes-sites/agence-pages/fonts/fraunces-latin.woff2) format("woff2")}
+@font-face{font-family:"Fraunces";font-style:italic;font-weight:500 600;font-display:optional;src:url(/mes-sites/agence-pages/fonts/fraunces-italic-latin.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;color:#3a2418;font:400 18px/1.6 "Inter Tight",system-ui,sans-serif;padding:24px 16px;background:#f4ece1}
+main{max-width:560px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0 0 18px;text-wrap:balance}
+h1 i{display:block;color:#a3421f}
+p,ol{color:#6b5446}
+a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#b84c27;color:#fff;font-weight:500;text-decoration:none;transition:background-color .2s ease-out}
+a::after{content:"→"}
+a:hover{background:#a3421f}
+a:focus-visible{outline:2px solid #b84c27;outline-offset:3px}
+.ok{width:64px;height:64px;border-radius:50%;background:#3d6b45;color:#fff;display:grid;place-items:center;font-size:30px;margin-bottom:28px}
+h1{font-size:clamp(36px,6vw,56px)}
+p{margin:0 0 14px}
+ol{padding-left:1.2em;margin:0 0 32px}
+</style>
+</head>
+<body>
+<main>
+  <div class="ok" aria-hidden="true">✓</div>
+  <h1>Merci,<i>demande bien reçue.</i></h1>
+  <p>On vous recontacte sous 24 h. Voici la suite :</p>
+  <ol><li>Un court échange pour comprendre votre activité.</li><li>Votre maquette gratuite sous 48 h.</li><li>Vous décidez, sans engagement.</li></ol>
+  <a href="/mes-sites/agence-pages/">Retour à l'accueil</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('go')},3500)</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agence Web, création de sites</title>
+<meta name="claude:search" content="Site vitrine d'une agence de création de sites web pour commerces, artisans et indépendants. Un ordinateur et un téléphone font défiler des sites de boulangerie, coiffeur, plombier et restaurant, puis viennent un bandeau de métiers qui défile, trois formules à prix de lancement, un audit gratuit animé, la méthode en quatre étapes, une FAQ et un formulaire pour demander une maquette. Landing page de freelance web.">
+<meta name="description" content="Création et refonte de sites web pour commerces, artisans et indépendants, partout en France. Maquette offerte, site livré en 7 jours dès 100 €, rapide sur mobile et pensé pour Google. Basé à Aulnay-sous-Bois.">
+<meta name="theme-color" content="#00463c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agence Web, votre commerce mérite d'être trouvé">
+<meta property="og:description" content="Sites pour commerces, artisans et indépendants. Maquette offerte, livré en 7 jours, dès 100 €.">
+<meta property="og:image" content="https://ismail-web.netlify.app/og.png">
+<meta property="og:url" content="https://ismail-web.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Agence Web","description":"Création et refonte de sites web pour commerces, artisans et indépendants.","url":"https://ismail-web.netlify.app/","areaServed":"FR","address":{"@type":"PostalAddress","addressLocality":"Aulnay-sous-Bois","postalCode":"93600","addressCountry":"FR"},"priceRange":"€","makesOffer":[{"@type":"Offer","name":"Site Essentiel","price":"100","priceCurrency":"EUR"},{"@type":"Offer","name":"Site Pro ou boutique en ligne","price":"300","priceCurrency":"EUR"},{"@type":"Offer","name":"Suivi mensuel","price":"15","priceCurrency":"EUR"}]}
+</script>
+<style>
+/* VOICE occasion: a one-person web studio, lively and warm, talking plainly to shopkeepers and tradespeople
+   IDEA the shop window that keeps changing: one laptop and phone cycling through a bakery, a salon, a plumber, a restaurant
+   PICTURE the rotating device mock-ups with enquiries popping in; a scrolling band of trades; an audit dial that fills
+   COLOUR deep green #00463c fields, white body, lime-white #e6f5c8 support, coral #ff6f59 for every action
+   TYPE Inter Tight 600 display + Inter text
+   LAYOUT laptop: promise left, devices right; phone: promise, devices, buttons; sections alternate white and pale green */
+:root{color-scheme:light dark;--g:#00463c;--g2:#00362e;--l:#e6f5c8;--c:#ff6f59;--bg:light-dark(#ffffff,#0c1714);--ink:light-dark(#0f1a17,#ecf3ef);--mut:light-dark(#4e5e59,#a3b4ad);--line:light-dark(#e1e7e4,#22322d);--card:light-dark(#f2f7f1,#12201c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3,.logo,.price,.score{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+nav{position:sticky;top:0;z-index:10;background:var(--g);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:66px}
+.logo{font-weight:600;font-size:22px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--c);box-shadow:6px -6px 0 -2px var(--l);flex:none;transition:transform .4s}
+.logo:hover i{transform:rotate(-12deg) scale(1.08)}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;font-weight:500;opacity:.85;position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav .links a:hover{opacity:1}
+nav .links a:hover::after{transform:scaleX(1)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;background:var(--c);color:#1a0d0a;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}
+.btn.arrow::after{content:"→";transition:transform .2s}
+.btn.arrow:hover::after{transform:translateX(4px)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.sm{min-height:44px;padding:0 16px}
+a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,.dots button:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.hero{background:var(--g);color:#fff;overflow:hidden;position:relative;}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:center;padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(40px,5vw,72px)}
+h1{font-size:clamp(40px,5.4vw,64px);line-height:1.03;margin:0 0 18px;font-weight:600;text-wrap:balance}
+h1 .w{display:inline-block}
+h1 .hl{color:var(--c)}
+.js .w{opacity:0;transform:translateY(12px)}
+.go .w{animation:wordin .6s cubic-bezier(.2,.7,.2,1) calc(var(--i)*50ms) forwards}
+@keyframes wordin{to{opacity:1;transform:none}}
+.js .rise{opacity:0;transform:translateY(12px)}
+.go .rise{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.2s + var(--i)*.06s)}
+.js .stagewrap{opacity:0;transform:translateY(12px)}
+.go .stagewrap{opacity:1;transform:none;transition:opacity .6s .3s,transform .6s cubic-bezier(.2,.7,.2,1) .3s}
+.hero p.sub{font-size:clamp(18px,1.7vw,20px);margin:0 0 28px;color:var(--l);max-width:40ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:15px;color:var(--l)}
+.trust span::before{content:"✓ ";color:var(--c);font-weight:600}
+.stage{position:relative;aspect-ratio:1/.78;--c1:#7a2e14;--c2:#ff6f59;--g1:#f4d9b8;--g2:#d9965b;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.browser{position:absolute;left:0;top:4%;width:86%;background:#fff;color:#1b1410;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.bbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#eef1ef}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#ff6f59}
+.bbar i:nth-child(2){background:#f2b705}
+.bbar i:nth-child(3){background:#3fb36b}
+.bbar span{margin-left:10px;flex:1;background:#fff;border-radius:6px;padding:2px 10px;font-size:12px;color:#5b6661;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar span::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:1px}
+@keyframes blink{50%{opacity:0}}
+.view{position:relative;aspect-ratio:16/10;overflow:hidden;background:#fff}
+.view iframe,.screen iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;pointer-events:none;transition:opacity .35s;background:#fff}
+.view iframe{width:1280px;height:800px}
+.screen iframe{width:390px;height:800px}
+.stage.out iframe{opacity:0}
+.phone{position:absolute;right:0;bottom:0;width:36%;aspect-ratio:9/18.5;background:#0b0f0e;border-radius:28px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.4),inset 0 0 0 2px #2a2f2d}
+.screen{position:relative;height:100%;border-radius:21px;overflow:hidden;background:#fff}
+.float{position:absolute;z-index:2;background:#fff;color:#0f1a17;border-radius:14px;padding:12px 16px;box-shadow:0 16px 34px rgba(0,0,0,.3);font-size:14px;line-height:1.35;display:flex;gap:10px;align-items:center}
+.float b{display:block}
+.float small{color:#4e5e59}
+.float .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:600;color:#fff}
+.f1{top:-2%;right:4%;opacity:0}
+.f1.show{animation:pop 6.5s ease-in-out forwards}
+.f1 .ic{background:#3fb36b}
+.f2{bottom:6%;left:3%}
+.f2 .ic{background:#f2b705;color:#1a0d0a}
+@keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.96)}12%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.dots button{font:inherit;font-size:14px;font-weight:600;color:var(--l);background:transparent;border:1.5px solid rgba(230,245,200,.3);border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer;transition:background .2s,color .2s}
+.dots button[aria-pressed=true]{background:var(--l);color:var(--g);border-color:var(--l)}
+.marquee{background:var(--c);color:#1a0d0a;overflow:hidden;white-space:nowrap;font-family:"Inter Tight",sans-serif;font-weight:600;font-size:clamp(18px,2vw,24px);padding:12px 0}
+.marquee div{display:inline-flex;gap:28px;padding-right:28px;animation:slide 32s linear infinite}
+.marquee span::after{content:"✦";margin-left:28px;font-size:.7em;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-100%)}}
+.strip{background:var(--l);color:#0f1a17}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:22px;padding-bottom:22px}
+.strip div{display:flex;gap:12px;align-items:center;font-weight:600;font-size:16px;line-height:1.3}
+.strip svg{flex:none;width:30px;height:30px}
+section{padding:clamp(56px,7vw,100px) 0}
+.alt{background:var(--card)}
+h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 12px;font-weight:600;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 36px;max-width:62ch;font-size:18px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,max-content);gap:28px;align-items:center}
+.big{display:block;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.18);border:1px solid var(--line);text-decoration:none;transition:transform .3s,box-shadow .3s}
+.big:hover{transform:translateY(-6px);box-shadow:0 40px 80px rgba(0,0,0,.22)}
+.big .bar{display:flex;align-items:center;gap:6px;padding:12px 16px;background:#eef1ef}
+.big .bar i{width:11px;height:11px;border-radius:50%;background:#ff6f59}
+.big .bar i:nth-child(2){background:#f2b705}
+.big .bar i:nth-child(3){background:#3fb36b}
+.big .bar span{margin-left:10px;flex:1;background:#fff;border-radius:6px;padding:4px 12px;font-size:13px;color:#5b6661;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big .win{position:relative;aspect-ratio:16/9;overflow:hidden}
+.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 6s ease-out}
+.big:hover img{transform:scale(1.04)}
+.side{max-width:290px}
+.side .tagline{font-size:14px;font-weight:600;color:var(--mut)}
+.side h3{margin:0 0 8px;font-size:24px}
+.side p{margin:0 0 22px;color:var(--mut)}
+.order{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 22px;border-radius:999px;background:var(--c);color:#1a0d0a;font-weight:600;text-decoration:none;white-space:nowrap;transition:filter .15s}
+.order svg{flex:none;width:42px;height:42px;padding:12px;border-radius:50%;background:#1a0d0a;color:#fff;transition:transform .25s}
+.order:hover{filter:brightness(1.06)}
+.order:hover svg{transform:translateX(4px)}
+@media(max-width:800px){.feat{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.launch{display:inline-flex;align-items:center;gap:10px;background:var(--c);color:#1a0d0a;font-weight:600;border-radius:999px;padding:8px 16px;margin-bottom:28px;font-size:15px}
+.launch i{width:8px;height:8px;border-radius:50%;background:#1a0d0a}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:20px;padding:28px 26px;display:flex;flex-direction:column;gap:14px;background:var(--bg);position:relative;transition:transform .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(0,0,0,.1)}
+.plan.star{background:var(--g);color:#fff;border-color:var(--g);box-shadow:0 24px 50px rgba(0,70,60,.25)}
+.plan .pop{position:absolute;top:-14px;left:26px;background:var(--c);color:#1a0d0a;font-size:14px;font-weight:600;padding:4px 12px;border-radius:999px}
+.plan h3{margin:0;font-size:22px}
+.price{font-weight:600;font-size:clamp(38px,4vw,46px);line-height:1;white-space:nowrap}
+.price small{font-size:16px;font-weight:600;font-family:Inter,sans-serif;letter-spacing:0}
+.plan .for{margin:0;color:var(--mut);font-size:16px}
+.plan.star .for{color:var(--l)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;flex:1}
+.plan li,.checks li{padding-left:30px;position:relative}
+.plan li::before,.checks li::before{content:"✓";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--c);color:#1a0d0a;font-size:12px;font-weight:600;display:grid;place-items:center;line-height:1}
+.plan .btn{align-self:stretch;width:100%;white-space:normal;text-align:center;padding:10px 16px;line-height:1.25}
+.audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.report{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.rtop{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.score{--p:38;width:104px;height:104px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:600;font-size:34px;background:radial-gradient(circle,var(--bg) 58%,transparent 59%),conic-gradient(#c0281b calc(var(--p)*1%),var(--line) 0);transition:--p 1.6s cubic-bezier(.2,.7,.2,1)}
+.rv .score{--p:0}
+.rv.in .score{--p:38}
+.rtop b{display:block;font-size:19px}
+.rtop small{color:var(--mut)}
+.crit{display:grid;gap:8px;margin-bottom:18px}
+.crit div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px;font-weight:500}
+.crit span.t{height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.crit span.t i{display:block;height:100%;background:#c0281b;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .3s}
+.rv .crit span.t i{width:0!important}
+.rv.in .crit span.t i{width:var(--w)!important}
+.crit em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.report ol{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:16px}
+.report ol li::marker{color:#c0281b;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s;position:relative;padding-top:3px}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c);transform-origin:left;transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.rv.steps::after{transform:scaleX(0)}
+.rv.steps.in::after{transform:scaleX(1)}
+.step{padding:36px 22px 0 0;position:relative;z-index:1}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-19px;left:0;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:600 16px/1 "Inter Tight",Inter,sans-serif;box-shadow:0 0 0 6px var(--bg)}
+.alt .step::before{box-shadow:0 0 0 6px var(--card)}
+.step b{display:block;font-family:"Inter Tight",sans-serif;font-size:20px;line-height:1.2;margin:0 0 8px}
+.step p{margin:0;color:var(--mut);font-size:16px}
+.step small{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--c)}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--c);flex:none;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--mut)}
+.contact{background:var(--g);color:#fff;position:relative;overflow:hidden}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.contact .lead{color:var(--l)}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:14px;color:var(--l)}
+.checks b{color:#fff;display:block}
+form{background:var(--bg);color:var(--ink);border-radius:20px;padding:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+label{display:grid;gap:4px;font-size:15px;font-weight:600}
+.full{grid-column:1/-1}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;width:100%;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--c);box-shadow:0 0 0 4px rgba(255,111,89,.18)}
+textarea{min-height:110px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.small{font-size:14px;color:var(--mut);margin:0}
+#ok{margin:0;font-weight:600}
+footer{background:var(--g2);color:var(--l);padding:40px 0 32px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 40px}
+footer .logo{color:#fff;margin-bottom:8px}
+footer nav{position:static;background:none;box-shadow:none;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--l)}
+footer details{border:0}
+footer summary{padding:0;min-height:auto;font-weight:500}
+footer summary::after{content:""}
+footer details p{color:var(--l);margin:10px 0 0;font-size:14px}
+.rv>*{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in>*{opacity:1;transform:none}
+.rv.in>*:nth-child(2){transition-delay:.08s}
+.rv.in>*:nth-child(3){transition-delay:.16s}
+.rv.in>*:nth-child(4){transition-delay:.24s}
+.rv.in>*:nth-child(5){transition-delay:.32s}
+.rv.in>*:nth-child(6){transition-delay:.4s}
+.rv.in>*:nth-child(7){transition-delay:.48s}
+.rv.in>*:nth-child(8){transition-delay:.56s}
+.rv.steps>*,.rv.report>*{opacity:1;transform:none}
+@media(max-width:900px){.hero .wrap,.contact .wrap,.audit,footer .wrap{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.plans,.works{grid-template-columns:minmax(0,1fr);gap:30px}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}.steps::before,.steps::after{display:none}.step{border-top:3px solid var(--c)}.faq{grid-template-columns:minmax(0,1fr)}nav .links{display:none}}
+@media(max-width:600px){nav .wrap{gap:12px}.logo{font-size:19px}.btn.sm{padding:0 12px;font-size:15px}.float{font-size:13px;padding:8px 10px}.float .ic{width:28px;height:28px}.f2{display:none}form{grid-template-columns:minmax(0,1fr);padding:20px}.steps{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.f1{opacity:1}html{scroll-behavior:auto}.rv>*{opacity:1;transform:none}.js .w,.js .rise,.js .stagewrap{opacity:1;transform:none;filter:none}}
+</style>
+<meta name="robots" content="noindex">
+<style>
+/* A: everything stacked and centred, the devices get the full width below the promise */
+.hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center;gap:36px}
+.hero p.sub{margin-left:auto;margin-right:auto}
+.hero .cta,.hero .trust{justify-content:center}
+.stagewrap{max-width:860px;margin:0 auto;width:100%}
+section h2,section .lead{text-align:center;margin-left:auto;margin-right:auto}
+.launch{display:flex;width:max-content;margin-left:auto;margin-right:auto}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Agence Web</a>
+  <div class="links"><a href="#creations">Créations</a><a href="#formules">Prix</a><a href="#audit">Audit gratuit</a></div>
+  <a class="btn sm" href="#contact" data-need="Création d'un site">Maquette gratuite</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1><span class="w" style="--i:0">Votre</span> <span class="w" style="--i:1">commerce</span> <span class="w" style="--i:2">mérite</span> <span class="w hl" style="--i:3">d'être</span> <span class="w hl" style="--i:4">trouvé.</span></h1>
+    <p class="sub rise" style="--i:5">Un site beau, simple à utiliser et bien référencé sur Google. Plus de visibilité, des clients qui vous trouvent et vous contactent en un geste. Et vous voyez votre maquette avant de payer.</p>
+    <div class="cta rise" style="--i:6">
+      <a class="btn arrow" href="#contact" data-need="Création d'un site">Recevoir ma maquette gratuite</a>
+      <a class="btn ghost" href="#formules">Voir les prix</a>
+    </div>
+    <div class="trust rise" style="--i:7"><span>Dès 100 €</span><span>Livré en 7 jours</span><span>Paiement en 2 fois</span></div>
+  </div>
+  <div class="stagewrap">
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span id="d-url">crispy-corner.fr</span></div>
+        <div class="view" id="view"><iframe id="fd" title="Démo ordinateur" tabindex="-1" src="demos/fastfood/#apercu"></iframe></div>
+      </div>
+      <div class="phone"><div class="screen" id="pscreen"><iframe id="fp" title="Démo téléphone" tabindex="-1" src="demos/fastfood/#apercu"></iframe></div></div>
+      <div class="float f1" id="f1"><span class="ic">✉</span><span><b>Nouvelle demande</b><small id="d-note">Commande à emporter, il y a 2 min</small></span></div>
+      <div class="float f2"><span class="ic">★</span><span><b>Trouvé sur Google Maps</b><small>« près de chez moi »</small></span></div>
+    </div>
+    <div class="dots" id="dots" role="group" aria-label="Sites de démonstration par métier"></div>
+  </div>
+</div></header>
+
+<div class="marquee" aria-hidden="true"><div><span>Restaurants</span><span>Coiffeurs</span><span>Plombiers</span><span>Garages</span><span>Boulangeries</span><span>Électriciens</span><span>Instituts de beauté</span><span>Boutiques</span><span>Coachs</span><span>Associations</span></div><div><span>Restaurants</span><span>Coiffeurs</span><span>Plombiers</span><span>Garages</span><span>Boulangeries</span><span>Électriciens</span><span>Instituts de beauté</span><span>Boutiques</span><span>Coachs</span><span>Associations</span></div></div>
+
+<div class="strip"><div class="wrap">
+  <div><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="6" width="24" height="18" rx="3" fill="#00463c"/><path d="M8 13h14M8 17h9" stroke="#e6f5c8" stroke-width="2.4" stroke-linecap="round"/></svg>Maquette offerte, sans engagement</div>
+  <div><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#00463c"/><path d="M15 9v6l4 3" stroke="#e6f5c8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Site en ligne en 7 jours</div>
+  <div><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="9" y="3" width="12" height="24" rx="3" fill="#00463c"/><circle cx="15" cy="23" r="1.6" fill="#e6f5c8"/></svg>Parfait sur téléphone</div>
+  <div><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="13" cy="13" r="8" fill="none" stroke="#00463c" stroke-width="3"/><path d="M19 19l7 7" stroke="#00463c" stroke-width="3.4" stroke-linecap="round"/></svg>Construit pour Google</div>
+</div></div>
+
+<section id="creations"><div class="wrap">
+  <h2>Nos créations</h2>
+  <p class="lead">Des sites rapides, clairs et pensés pour faire venir des clients. Chaque projet est fait sur mesure pour son métier.</p>
+  <div class="feat" data-r>
+    <a class="big" id="mysite" href="https://firexcorn.github.io/console-launcher-site/" target="_blank" rel="noopener" aria-label="Voir le site Console Launcher">
+      <div class="bar"><i></i><i></i><i></i><span>firexcorn.github.io/console-launcher-site</span></div>
+      <div class="win" id="bigwin"><img src="img/launcher.jpg" alt="Page d'accueil du site Console Launcher" width="799" height="455" loading="lazy"></div>
+    </a>
+    <div class="side">
+      <span class="tagline">Site vitrine · Logiciel</span>
+      <h3>Console Launcher</h3>
+      <p>Page de présentation et de téléchargement d'un logiciel. Cliquez sur la fenêtre pour la visiter. Vous voulez le même pour votre commerce ?</p>
+      <a class="order" href="#contact" data-need="Création d'un site">Demander ma maquette<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</div></section>
+
+<section id="formules" class="alt"><div class="wrap">
+  <h2>Des prix clairs, pensés pour démarrer</h2>
+  <p class="lead">La moitié au départ, le reste seulement quand le site vous plaît. Pas de frais cachés.</p>
+  <span class="launch"><i></i>Tarifs de lancement</span>
+  <div class="plans" data-r>
+    <div class="plan">
+      <h3>Essentiel</h3>
+      <div class="price">100 € <small>à partir de</small></div>
+      <p class="for">Pour les commerçants et restaurateurs.</p>
+      <ul><li>Votre carte, vos produits ou vos services</li><li>Horaires, adresse et itinéraire</li><li>Bouton d'appel et formulaire de contact</li><li>Photos et avis clients</li><li>Parfait sur téléphone</li><li>Fiche Google optimisée</li></ul>
+      <a class="btn dark" href="#contact" data-need="Création d'un site">Demander une maquette</a>
+    </div>
+    <div class="plan star">
+      <span class="pop">Le plus choisi</span>
+      <h3>Pro</h3>
+      <div class="price">300 € <small>à partir de</small></div>
+      <p class="for">Pour vendre en ligne ou avoir un site professionnel complet.</p>
+      <ul><li>Boutique en ligne avec paiement sécurisé</li><li>Catalogue de produits ou de services</li><li>Plusieurs pages sur mesure</li><li>Réservation, devis ou commande</li><li>Référencement Google renforcé</li><li>Tout ce qu'inclut l'Essentiel</li></ul>
+      <a class="btn arrow" href="#contact" data-need="Création d'un site">Demander une maquette</a>
+    </div>
+    <div class="plan">
+      <h3>Suivi mensuel</h3>
+      <div class="price">15 € <small>/ mois</small></div>
+      <p class="for">Votre site toujours à jour, sans y penser.</p>
+      <ul><li>Hébergement et sécurité</li><li>Une modification par mois</li><li>Fiche Google mise à jour</li><li>Vos visites chaque mois</li><li>Sans engagement</li></ul>
+      <a class="btn dark" href="#contact" data-need="Suivi mensuel">En parler</a>
+    </div>
+  </div>
+  <p class="note">TVA non applicable, article 293 B du CGI. Nom de domaine à votre nom en supplément (environ 10 € par an).</p>
+</div></section>
+
+<section id="audit"><div class="wrap audit">
+  <div>
+    <h2>Vous avez déjà un site ? Audit gratuit.</h2>
+    <p class="lead">On analyse votre site et votre fiche Google : vitesse, téléphone, Google, demandes de contact. Vous recevez une note sur 100 et les 3 corrections qui vous rapporteront le plus de clients.</p>
+    <ul class="checks" style="color:var(--mut);margin-bottom:28px"><li>Résultat sous 48 h, par mail</li><li>Expliqué simplement, sans jargon</li><li>Gratuit, même si vous ne faites rien ensuite</li></ul>
+    <a class="btn arrow" href="#contact" data-need="Audit gratuit de mon site">Demander mon audit</a>
+  </div>
+  <div class="report" data-r aria-label="Exemple de rapport d'audit">
+    <div class="rtop"><div class="score" id="score">38</div><div><b>Note : 38 / 100</b><small>Exemple d'audit sur un site fictif</small></div></div>
+    <div class="crit">
+      <div><span>Vitesse</span><span class="t"><i style="--w:30%;width:30%"></i></span><em>6/20</em></div>
+      <div><span>Téléphone</span><span class="t"><i style="--w:33%;width:33%"></i></span><em>5/15</em></div>
+      <div><span>Google</span><span class="t"><i style="--w:48%;width:48%"></i></span><em>12/25</em></div>
+      <div><span>Contact</span><span class="t"><i style="--w:33%;width:33%"></i></span><em>5/15</em></div>
+    </div>
+    <ol><li>Le site met 7 secondes à s'afficher sur mobile.</li><li>Aucun bouton pour appeler sans chercher le numéro.</li><li>La ville n'apparaît pas dans le titre pour Google.</li></ol>
+  </div>
+</div></section>
+
+<section id="methode" class="alt"><div class="wrap">
+  <h2>Comment ça se passe</h2>
+  <p class="lead">Rien de technique pour vous. On s'occupe de tout, vous validez à chaque étape.</p>
+  <div class="steps" data-r>
+    <div class="step"><b>On échange</b><p>15 minutes par téléphone, en visio ou sur place : votre métier, vos clients, et 2 ou 3 sites que vous aimez.</p><small>Jour 1</small></div>
+    <div class="step"><b>Maquette offerte</b><p>Vous voyez votre futur site. Elle ne vous plaît pas ? Vous ne payez rien.</p><small>Sous 48 h</small></div>
+    <div class="step"><b>Création</b><p>Acompte de 50 %, puis votre site est construit avec vos textes et vos photos.</p><small>7 jours</small></div>
+    <div class="step"><b>En ligne</b><p>Publié, relié à votre fiche Google et inscrit sur Google. Vous réglez le solde.</p><small>C'est parti</small></div>
+  </div>
+</div></section>
+
+<section id="questions"><div class="wrap">
+  <h2>Vos questions</h2>
+  <p class="lead">Les réponses aux questions qu'on nous pose le plus.</p>
+  <div class="faq">
+    <div>
+      <details><summary>Je n'y connais rien en informatique, c'est un problème ?</summary><p>Non. Vous nous envoyez vos infos et quelques photos, on fait tout le reste. Pour un changement, un simple message suffit.</p></details>
+      <details><summary>Je dois fournir les textes et les photos ?</summary><p>On rédige les textes avec vous à partir d'un court questionnaire. Les photos de votre téléphone suffisent souvent, on les retouche.</p></details>
+      <details><summary>Et si la maquette ne me plaît pas ?</summary><p>On la reprend avec vos remarques. Si elle ne vous convient toujours pas, vous ne payez rien.</p></details>
+      <details><summary>Pourquoi des prix aussi bas ?</summary><p>Ce sont nos tarifs de lancement. Des sites simples, bien faits, sans les frais d'une grosse agence. Ils augmenteront avec le temps.</p></details>
+      <details><summary>Vous travaillez en dehors d'Aulnay-sous-Bois ?</summary><p>Oui, partout en France. Rendez-vous sur place en Île-de-France, par téléphone ou en visio ailleurs.</p></details>
+    </div>
+    <div>
+      <details><summary>Est-ce que je serai premier sur Google ?</summary><p>Personne ne peut le garantir honnêtement. Votre site est construit pour Google (rapide, adapté au mobile, relié à votre fiche) et inscrit dès la mise en ligne. Vous remontez progressivement sur les recherches de votre ville.</p></details>
+      <details><summary>À qui appartient le site ?</summary><p>À vous. Le nom de domaine est enregistré à votre nom, et vous pouvez partir quand vous voulez avec votre site.</p></details>
+      <details><summary>Je pourrai modifier mon site ?</summary><p>Avec le suivi mensuel, on fait les modifications pour vous. Sans suivi, chaque modification est faite sur devis.</p></details>
+      <details><summary>J'ai déjà un site, vous pouvez le refaire ?</summary><p>Oui. On commence par un audit gratuit de votre site actuel, puis une maquette de la nouvelle version.</p></details>
+      <details><summary>Combien de temps avant d'être en ligne ?</summary><p>En général 7 jours après la validation de la maquette, dès que vous nous avez envoyé vos infos et vos photos.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Recevez votre maquette gratuite</h2>
+    <p class="lead">Dites-nous qui vous êtes, on vous recontacte sous 24 h.</p>
+    <ul class="checks">
+      <li><b>Rien à payer avant la maquette</b>Vous voyez votre site avant de décider.</li>
+      <li><b>Le site est à vous</b>Nom de domaine à votre nom, sans engagement.</li>
+      <li><b>Réponse sous 24 h</b>Par téléphone ou par mail, comme vous préférez.</li>
+    </ul>
+  </div>
+  <form name="contact" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="site-web-bot" id="form">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp"><label>Ne pas remplir <input name="site-web-bot" tabindex="-1" autocomplete="off"></label></p>
+    <label for="c-besoin" class="full">Votre demande
+      <select id="c-besoin" name="demande"><option>Création d'un site</option><option>Refonte de mon site</option><option>Audit gratuit de mon site</option><option>Suivi mensuel</option><option>Autre</option></select></label>
+    <label for="c-nom">Votre nom<input id="c-nom" name="nom" required autocomplete="name"></label>
+    <label for="c-ent">Entreprise<input id="c-ent" name="entreprise" required autocomplete="organization"></label>
+    <label for="c-metier">Métier<input id="c-metier" name="metier" placeholder="Restaurant, plombier, coiffeur…"></label>
+    <label for="c-ville">Ville<input id="c-ville" name="ville" autocomplete="address-level2"></label>
+    <label for="c-tel">Téléphone<input id="c-tel" name="telephone" type="tel" required autocomplete="tel"></label>
+    <label for="c-mail">E-mail<input id="c-mail" name="email" type="email" autocomplete="email"></label>
+    <label for="c-site" class="full">Votre site actuel, si vous en avez un<input id="c-site" name="site_actuel" placeholder="exemple.fr"></label>
+    <label for="c-msg" class="full">Votre besoin<textarea id="c-msg" name="message" placeholder="Ce que vous attendez de votre site"></textarea></label>
+    <div class="full cta"><button class="btn arrow" type="submit">Envoyer ma demande</button><p id="ok" role="status"></p></div>
+    <p class="small full">Vos informations servent uniquement à vous répondre. Elles ne sont jamais revendues.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <a class="logo" href="#top"><i></i>Agence Web</a>
+    <p style="margin:0">Création et refonte de sites web pour commerces, artisans et indépendants. Basé à Aulnay-sous-Bois (93), partout en France.</p>
+  </div>
+  <div>
+    <nav aria-label="Pied de page"><a href="#creations">Créations</a><a href="#formules">Prix</a><a href="#audit">Audit gratuit</a><a href="#contact">Contact</a></nav>
+    <details><summary>Mentions légales</summary>
+      <p>Éditeur : Agence Web, entrepreneur individuel. Nom et prénom : à compléter. SIRET : à compléter. Adresse : Aulnay-sous-Bois (93600). Contact : via le formulaire de cette page.<br>
+      Hébergeur : Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.<br>
+      Données du formulaire : utilisées uniquement pour répondre à votre demande et supprimées sur simple demande.</p>
+    </details>
+    <p style="margin:16px 0 0;font-size:14px">© 2026 Agence Web</p>
+  </div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// one short entrance for the hero
+const H=document.documentElement;requestAnimationFrame(()=>H.classList.add('go'));
+
+// hero: the devices cycle through example trades
+const D=[
+ {k:'Fast-food',url:'crispy-corner.fr',src:'demos/fastfood/',note:'Commande à emporter, il y a 2 min'},
+ {k:'Plombier',url:'moreau-plomberie.fr',src:'demos/plombier/',note:'Demande de devis, il y a 3 min'},
+ {k:'Hôtel',url:'hotel-les-tilleuls.fr',src:'demos/hotel/',note:'Réservation 2 nuits, il y a 1 min'},
+ {k:'Boulangerie',url:'maison-fournil.fr',src:'demos/boulangerie/',note:'Gâteau pour samedi, il y a 2 min'}
+];
+const st=$('stage'),f1=$('f1'),dots=$('dots');
+let i=0,i0=0,timer=null,typing=null;
+dots.innerHTML=D.map((d,j)=>`<button type="button" aria-pressed="${j===0}" data-i="${j}">${d.k}</button>`).join('');
+function show(j){
+  i=j;const d=D[j];
+  st.classList.add('out');
+  setTimeout(()=>{
+    if(j!==i0){$('fd').src=$('fp').src=d.src+'#apercu'}i0=j;
+    $('d-note').textContent=d.note;
+    setTimeout(()=>st.classList.remove('out'),still?0:500);
+    clearInterval(typing);let n=0;const u=$('d-url');
+    if(still)u.textContent=d.url;else typing=setInterval(()=>{u.textContent=d.url.slice(0,++n);if(n>=d.url.length)clearInterval(typing)},35);
+    f1.classList.remove('show');void f1.offsetWidth;f1.classList.add('show');
+  },still?0:350);
+  for(const b of dots.children)b.setAttribute('aria-pressed',String(+b.dataset.i===j));
+}
+function auto(){clearInterval(timer);if(!still)timer=setInterval(()=>show((i+1)%D.length),7000)}
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);auto()}});
+show(0);auto();
+// the demo pages are drawn at real desktop and phone width, then scaled to fit the devices
+const fit=()=>{for(const [f,box,w] of [[$('fd'),$('view'),1280],[$('fp'),$('pscreen'),390]]){const k=box.clientWidth/w;f.style.transform=`scale(${k})`;f.style.height=box.clientHeight/k+'px'}};
+fit();const ro=new ResizeObserver(fit);ro.observe(st);
+
+// hero: the devices tilt slightly toward the mouse
+const hero=$('top');
+if(!still&&matchMedia('(pointer:fine)').matches){
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    st.style.transform=`perspective(1400px) rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*8}deg)`;
+  });
+  hero.addEventListener('pointerleave',()=>{st.style.transform=''});
+}
+
+// sections ease in as they scroll into view; content stays visible without JS
+if('IntersectionObserver' in window&&!still){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.15});
+  for(const el of document.querySelectorAll('[data-r]')){el.classList.add('rv');io.observe(el)}
+  const sc=$('score');
+  const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1600);sc.textContent=Math.round(38*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}},{threshold:.4});
+  io2.observe(sc);
+}
+
+// buttons pre-select the request type in the form
+const sel=$('c-besoin');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-need]');if(a)sel.value=a.dataset.need});
+
+const f=$('form'),ok=$('ok');
+// shortcut: any http host that is not a Claude preview counts as live; adjust if hosted elsewhere than Netlify
+const live=location.protocol.startsWith('http')&&!/claude|anthropic|usercontent/i.test(location.hostname);
+f.addEventListener('submit',e=>{
+  if(live)return;
+  e.preventDefault();
+  ok.textContent=f.checkValidity()?'Aperçu : le formulaire enverra les demandes une fois le site en ligne.':'';
+});
+}
+</script>
+<div style="position:fixed;z-index:50;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;padding:6px;border-radius:999px;background:#0f1a17;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 14px Inter,sans-serif;white-space:nowrap"><a href="index.html" style="color:#e6f5c8;background:transparent;text-decoration:none;padding:8px 14px;border-radius:999px">Actuelle</a><a href="variante-a.html" style="color:#0f1a17;background:#e6f5c8;text-decoration:none;padding:8px 14px;border-radius:999px">A Centrée</a><a href="variante-b.html" style="color:#e6f5c8;background:transparent;text-decoration:none;padding:8px 14px;border-radius:999px">B Claire</a><a href="variante-c.html" style="color:#e6f5c8;background:transparent;text-decoration:none;padding:8px 14px;border-radius:999px">C En cartes</a></div>
+</body>
+</html>

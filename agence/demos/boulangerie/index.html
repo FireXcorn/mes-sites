@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Fournil, boulangerie artisanale</title>
+<meta name="description" content="Maison Fournil : pain au levain, viennoiseries pur beurre et gâteaux sur commande. Site de démonstration réalisé par Agence Web.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--b:#6b3a1f;--b2:#4a2612;--cr:#fbf3e6;--or:#e3a14a;--k:#2a1a10}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+html.apercu{scrollbar-width:none}
+html.apercu::-webkit-scrollbar{display:none}
+body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--k);background:var(--cr);overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;font-weight:800;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--cr);border-bottom:1px solid #ecdcc4}
+nav .wrap{display:flex;align-items:center;gap:26px;min-height:72px}
+.logo{font-size:26px;text-decoration:none;margin-right:auto;color:var(--b)}
+nav .l{display:flex;gap:24px;font-weight:600}
+nav .l a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--b);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;border:0;font-size:16px}
+.btn.o{background:transparent;color:var(--b);box-shadow:inset 0 0 0 2px var(--b)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:60px;padding-bottom:70px}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#3f7a3a;margin-bottom:16px}
+.open i{width:9px;height:9px;border-radius:50%;background:#4caf50}
+h1{font-size:clamp(44px,5.8vw,76px);line-height:1;color:var(--b2);margin-bottom:18px}
+h1 em{font-style:italic;color:var(--or)}
+.hero p{font-size:20px;max-width:34ch;margin:0 0 28px;color:#5c4636}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.art{background:var(--or);border-radius:50% 50% 24px 24px;aspect-ratio:1;display:grid;place-items:center;position:relative}
+.art svg{width:78%}
+.badge{position:absolute;left:-14px;bottom:12%;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 18px 36px rgba(74,38,18,.2);font-weight:600}
+.badge small{display:block;color:#8a6f5b;font-weight:400}
+section{padding:84px 0}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;color:var(--b2);margin-bottom:10px}
+.lead{font-size:19px;color:#5c4636;margin:0 0 36px}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.p{background:#fff;border-radius:22px;padding:18px;text-align:center}
+.p .pic{background:var(--c,#f6e3c6);border-radius:16px;aspect-ratio:1;display:grid;place-items:center;margin-bottom:12px}
+.p .pic svg{width:70%}
+.p h3{font-size:22px}
+.p p{margin:2px 0 0;color:#8a6f5b}
+.p b{display:block;margin-top:8px;color:var(--b);font-size:19px}
+.cake{background:var(--b2);color:var(--cr);border-radius:30px;display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:50px;align-items:center}
+.cake h2{color:var(--cr)}
+.cake ul{padding:0;margin:0 0 26px;list-style:none;display:grid;gap:10px}
+.cake li::before{content:"✓ ";color:var(--or);font-weight:800}
+.cake .btn{background:var(--or);color:var(--k)}
+.cake svg{width:100%;max-width:360px;justify-self:center}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border-radius:22px;padding:30px}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 0;border-bottom:1px dashed #ecdcc4}
+td:last-child{text-align:right;font-weight:600}
+footer{background:var(--b2);color:#d9c3ab;padding:40px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .logo{color:#fff;font-size:22px}
+@media(max-width:900px){.hero .wrap,.cake,.info{grid-template-columns:1fr}.prods{grid-template-columns:1fr 1fr}nav .l{display:none}.cake{padding:30px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#">Maison Fournil</a><div class="l"><a href="#produits">Nos produits</a><a href="#commande">Gâteaux</a><a href="#infos">Infos</a></div><a class="btn" href="#commande">Commander</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="open"><i></i>Ouvert maintenant · jusqu'à 20 h</span>
+    <h1>Le bon pain, <em>chaque matin</em> depuis 1998.</h1>
+    <p>Levain naturel, farines françaises et viennoiseries pur beurre, faits sur place dès 4 heures du matin.</p>
+    <div class="cta"><a class="btn" href="#commande">Commander un gâteau</a><a class="btn o" href="#infos">Horaires</a></div>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 300 220" aria-hidden="true">
+      <ellipse cx="150" cy="200" rx="130" ry="12" fill="rgba(74,38,18,.25)"/>
+      <path d="M30 150c0-60 60-100 120-100s120 40 120 100c0 25-50 40-120 40S30 175 30 150z" fill="#b8692d"/>
+      <path d="M40 145c0-50 55-85 110-85s110 35 110 85" fill="none" stroke="#d48c45" stroke-width="10"/>
+      <g stroke="#f3d29b" stroke-width="9" stroke-linecap="round"><path d="M95 95l25 40"/><path d="M140 82l20 45"/><path d="M185 90l18 40"/></g>
+    </svg>
+    <div class="badge">★ 4,9 sur Google<small>312 avis clients</small></div>
+  </div>
+</div></header>
+
+<section id="produits" style="background:#fff8ee"><div class="wrap">
+  <h2>Sortis du four ce matin</h2>
+  <p class="lead">Une sélection qui change avec les saisons.</p>
+  <div class="prods">
+    <div class="p"><div class="pic"><svg viewBox="0 0 100 60"><path d="M6 40c0-18 30-30 44-30s44 12 44 30c0 8-20 12-44 12S6 48 6 40z" fill="#b8692d"/><g stroke="#f3d29b" stroke-width="4" stroke-linecap="round"><path d="M30 26l8 12"/><path d="M48 22l6 14"/><path d="M66 26l5 12"/></g></svg></div><h3>Pain au levain</h3><p>800 g</p><b>4,20 €</b></div>
+    <div class="p"><div class="pic" style="--c:#fbe2c8"><svg viewBox="0 0 100 60"><path d="M10 46L50 10l40 36z" fill="#d48c45"/><path d="M24 34l26-14 26 14" stroke="#f3d29b" stroke-width="4" fill="none"/></svg></div><h3>Croissant</h3><p>Pur beurre AOP</p><b>1,30 €</b></div>
+    <div class="p"><div class="pic" style="--c:#f3dcd8"><svg viewBox="0 0 100 70"><rect x="16" y="26" width="68" height="34" rx="6" fill="#f7e9d4"/><rect x="16" y="20" width="68" height="12" rx="6" fill="#d6455b"/><g fill="#d6455b"><circle cx="32" cy="16" r="6"/><circle cx="50" cy="14" r="6"/><circle cx="68" cy="16" r="6"/></g></svg></div><h3>Tarte fraises</h3><p>Part individuelle</p><b>3,90 €</b></div>
+    <div class="p"><div class="pic" style="--c:#e5dccf"><svg viewBox="0 0 100 60"><rect x="8" y="22" width="84" height="20" rx="10" fill="#c9843e" transform="rotate(-8 50 32)"/><g stroke="#f3d29b" stroke-width="3"><path d="M26 30l6-6M44 28l6-6M62 25l6-6"/></g></svg></div><h3>Baguette tradition</h3><p>Label Rouge</p><b>1,25 €</b></div>
+  </div>
+</div></section>
+
+<section id="commande"><div class="wrap">
+  <div class="cake">
+    <div><h2>Un gâteau pour une occasion ?</h2><p style="font-size:18px">Anniversaire, mariage, baptême : nous le réalisons sur mesure.</p>
+    <ul><li>Commande en ligne 48 h à l'avance</li><li>Personnalisation du message et du décor</li><li>Retrait en boutique ou livraison</li></ul>
+    <a class="btn" href="#">Commander mon gâteau</a></div>
+    <svg viewBox="0 0 240 200" aria-hidden="true"><rect x="30" y="110" width="180" height="70" rx="10" fill="#f7e9d4"/><rect x="50" y="60" width="140" height="60" rx="10" fill="#fbf3e6"/><path d="M30 120q15 14 30 0t30 0 30 0 30 0 30 0 30 0" stroke="#e3a14a" stroke-width="8" fill="none"/><path d="M50 70q14 12 28 0t28 0 28 0 28 0 28 0" stroke="#d6455b" stroke-width="7" fill="none"/><rect x="115" y="26" width="10" height="36" rx="4" fill="#e3a14a"/><path d="M120 8c-6 8-6 14 0 18 6-4 6-10 0-18z" fill="#ffcf5c"/></svg>
+  </div>
+</div></section>
+
+<section id="infos" style="padding-top:0"><div class="wrap info">
+  <div class="card"><h2 style="font-size:32px">Horaires</h2><table><tr><td>Mardi au samedi</td><td>6:30 – 20:00</td></tr><tr><td>Dimanche</td><td>7:00 – 13:30</td></tr><tr><td>Lundi</td><td>Fermé</td></tr></table></div>
+  <div class="card"><h2 style="font-size:32px">La boutique</h2><p style="font-size:19px;margin:10px 0 18px">8 place du Marché<br>Ville d'exemple</p><a class="btn" href="#">Itinéraire</a></div>
+</div></section>
+
+<footer><div class="wrap"><span class="logo">Maison Fournil</span><span>Site de démonstration réalisé par Agence Web. Commerce fictif.</span></div></footer>
+<script>
+if(location.hash==='#apercu'){document.documentElement.classList.add('apercu');document.documentElement.style.scrollBehavior='auto';let y=0;const run=()=>{const max=document.documentElement.scrollHeight-innerHeight;y+=1.1;if(y>max+120)y=-90;scrollTo(0,Math.max(0,Math.min(y,max)));requestAnimationFrame(run)};setTimeout(run,1500)}
+</script>
+</body>
+</html>

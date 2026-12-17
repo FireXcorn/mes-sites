@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boulangerie Martin, boulangerie artisanale à Lyon</title>
+<meta name="description" content="Boulangerie Martin à Lyon : pain, viennoiseries et pâtisseries. Horaires du jour, itinéraire, appel en un geste et commande de pain ou de gâteau.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Cpath d='M8 0v64M20 0v64M32 0v64M44 0v64M56 0v64' stroke='%23a01e1e' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/big-shoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Boulangerie Martin","address":{"@type":"PostalAddress","addressLocality":"Lyon","addressCountry":"FR"}}
+</script>
+<!-- MAQUETTE pour un prospect. Direction : le sac à baguette imprimé (papier blanc, une seule encre rouge, nom en grandes lettres, rayures).
+     Tout ce qui est souligné en pointillé ou marqué [À FOURNIR] vient du client : adresse, téléphone, horaires, prix, produits, photos.
+     À la mise en ligne : retirer noindex, ajouter openingHours, telephone et streetAddress au JSON-LD. -->
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:800;font-display:swap;src:url(fonts/big-shoulders-latin.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400 600;font-display:swap;src:url(fonts/instrument-sans-latin.woff2) format("woff2")}
+:root{--paper:#fff;--red:#a01e1e;--red-dark:#7f1515;--ink:#2a1a17;--muted:#5f4f4a;--hair:#e8dcd8;
+  --ease:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,4vw,48px);--disp:"Big Shoulders Display",Impact,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
+h1,h2{margin:0;font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.01em;color:var(--red);line-height:.92}
+h2{font-size:clamp(40px,5vw,64px);margin-bottom:24px}
+h3{margin:0;font-size:20px;font-weight:600}
+p,ul,dl,dd{margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.tbc{text-decoration:underline dotted 1px;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;padding:12px 16px;background:var(--ink);color:#fff}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the bag stripes: the one decorative element, at the top and bottom of the page */
+.stripes{height:28px;background:repeating-linear-gradient(90deg,var(--red) 0 10px,transparent 10px 26px)}
+.demo{font-size:14px;color:var(--muted);padding:10px var(--pad);text-align:center;border-bottom:1px solid var(--hair)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:2px solid var(--red);background:var(--red);color:#fff;font:600 17px/1.2 "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--red)}
+.btn svg{width:20px;height:20px;flex:none}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--red-dark);border-color:var(--red-dark)}.btn.line:hover{background:var(--red);color:#fff}.links a:hover{text-decoration:underline}}
+
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--red)}
+header.top .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.mark{display:inline-flex;align-items:center;min-height:44px;margin-right:auto;font:800 24px/1 var(--disp);text-transform:uppercase;color:var(--red);text-decoration:none;letter-spacing:.02em}
+.links{display:flex}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-weight:600}
+header.top .btn{min-height:44px;padding:0 18px;font-size:16px}
+
+/* first screen: the name printed big, like on the bag */
+.hero{padding:48px 0 56px}
+.hero h1 .big{display:block;font-size:clamp(76px,15.5vw,224px);line-height:.84;letter-spacing:-.005em}
+.hero h1 .sub{display:block;margin-top:20px;font:600 clamp(20px,2.2vw,28px)/1.25 "Instrument Sans",system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink)}
+.hero .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:40px;padding-top:24px;border-top:2px solid var(--red)}
+.now{font-size:17px}
+.now b{display:block;font:800 clamp(34px,4vw,48px)/1 var(--disp);text-transform:uppercase;color:var(--red);margin-top:4px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@keyframes up{from{transform:translateY(100%)}}
+.hero h1 .big>span{display:block;overflow:hidden}
+.hero h1 .big>span>span{display:block;animation:up 700ms var(--ease) both}
+.hero h1 .big>span+span>span{animation-delay:80ms}
+
+.photo{display:grid;place-items:center;aspect-ratio:16/7;background:#f3eeec;color:var(--muted);text-align:center;padding:24px;font-size:15px}
+
+section{padding:96px 0 48px}
+
+/* specialities: the counter price board, name … price */
+.board{list-style:none;padding:0;max-width:820px}
+.board li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.board h3{font:800 30px/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.board .dots{border-bottom:2px dotted #c9a9a4;transform:translateY(-6px)}
+.board .price{font-size:15px;color:var(--muted)}
+.board p{grid-column:1/-1;color:var(--muted);font-size:16px}
+.note{margin-top:16px;font-size:14px;color:var(--muted)}
+
+/* order: a sentence and a form, side by side */
+.order .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:start}
+.order .how{font-size:20px;line-height:1.5;max-width:32ch}
+.order .how a{font-weight:600;color:var(--red)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:24px;border-top:2px solid var(--red)}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid #8a7470;border-radius:0;background:var(--paper);color:var(--ink);font:400 17px/1.4 "Instrument Sans",system-ui,sans-serif}
+textarea{min-height:110px;resize:vertical}
+input:user-invalid,textarea:user-invalid{border-color:#b3261e;border-width:2px}
+.hp{position:absolute;left:-9999px}
+.ok{font-weight:600;margin-top:12px}
+
+/* practical info: hours table, address, phone */
+.info .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px}
+.hours{width:100%;border-collapse:collapse;font-size:18px;font-variant-numeric:tabular-nums}
+.hours th,.hours td{padding:12px 0;border-bottom:1px solid var(--hair);text-align:left;font-weight:400}
+.hours td{text-align:right}
+.hours tr.today th,.hours tr.today td{font-weight:600;color:var(--red)}
+.contact dt{font-size:14px;color:var(--muted);margin-top:24px}
+.contact dt:first-child{margin-top:0}
+.contact dd{font:800 30px/1.1 var(--disp);text-transform:uppercase;color:var(--ink);margin-top:4px}
+.contact dd.lnk{font:inherit;text-transform:none;margin:0}
+.contact a.tlink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--red)}
+
+footer{margin-top:64px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-top:24px;padding-bottom:32px;font-size:15px;color:var(--muted)}
+footer .mark{margin:0}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+details summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px}
+
+.dock{display:none}
+@media(max-width:820px){
+  .order .wrap,.info .grid{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .links,header.top .btn{display:none}
+  .hero{padding:32px 0 40px}
+  .hero h1 .big{font-size:19.5vw}
+  .hero .row{margin-top:28px}
+  .acts{width:100%}
+  .acts .btn{flex:1}
+  .mx{display:none}
+  .photo{aspect-ratio:4/3}
+  section{padding:64px 0 32px}
+  .board h3{font-size:24px}
+  form{grid-template-columns:1fr}
+  form .btn{width:100%}
+  footer .wrap{padding-bottom:100px}
+  .dock{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--red)}
+  .dock .btn{flex:1;padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 .big>span>span{animation:none}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="stripes" aria-hidden="true"></div>
+<p class="demo">Maquette proposée par Agence Web. Ce qui est souligné en pointillé est un exemple, à confirmer.</p>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#contenu">Boulangerie Martin</a>
+  <nav class="links" aria-label="Menu"><a href="#specialites">Spécialités</a><a href="#commander">Commander</a><a href="#infos">Horaires et adresse</a></nav>
+  <!-- [À FOURNIR : téléphone] remplacer href par tel:+33XXXXXXXXX ici, dans le haut de page et dans la barre mobile -->
+  <a class="btn" href="#infos">Appeler</a>
+</div></header>
+
+<main id="contenu">
+<section class="hero"><div class="wrap">
+  <h1><span class="big"><span><span>Boulangerie</span></span><span><span>Martin</span></span></span>
+      <span class="sub">Boulangerie artisanale à Lyon, <span class="tbc">[quartier à confirmer]</span>. Pain, viennoiseries et pâtisseries.</span></h1>
+  <div class="row">
+    <p class="now"><span id="today">Aujourd'hui</span><b id="status">Voir les horaires</b></p>
+    <div class="acts">
+      <a class="btn" href="#infos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Appeler<span class="mx"> la boulangerie</span></span></a>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Boulangerie+Martin+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="photo" role="img" aria-label="Emplacement de la photo principale">Photo à fournir : la vitrine ou le comptoir, de face, en lumière du jour.</div></div>
+
+<section id="specialites"><div class="wrap">
+  <h2>Au comptoir</h2>
+  <ul class="board">
+    <li><h3>Baguette tradition</h3><span class="dots" aria-hidden="true"></span><span class="price tbc">prix à confirmer</span><p>La baguette du quotidien.</p></li>
+    <li><h3>Pain au levain</h3><span class="dots" aria-hidden="true"></span><span class="price tbc">prix à confirmer</span><p>À la coupe ou en entier.</p></li>
+    <li><h3>Croissant</h3><span class="dots" aria-hidden="true"></span><span class="price tbc">prix à confirmer</span><p>Pour le petit-déjeuner.</p></li>
+    <li><h3>Pain au chocolat</h3><span class="dots" aria-hidden="true"></span><span class="price tbc">prix à confirmer</span><p>Le classique du matin et du goûter.</p></li>
+    <li><h3>Tarte du moment</h3><span class="dots" aria-hidden="true"></span><span class="price tbc">prix à confirmer</span><p>Selon la saison.</p></li>
+    <li><h3>Gâteaux sur commande</h3><span class="dots" aria-hidden="true"></span><span class="price tbc">sur devis</span><p>Anniversaires et fêtes, à réserver à l'avance.</p></li>
+  </ul>
+  <p class="note">Liste d'exemple, à remplacer par vos produits phares et vos prix.</p>
+</div></section>
+
+<section class="order" id="commander"><div class="wrap">
+  <div>
+    <h2>Réservez votre pain</h2>
+    <p class="how">Dites-nous ce que vous voulez et quel jour. On vous rappelle pour confirmer, vous passez le chercher. Plus simple&nbsp;? <a href="#infos">Appelez-nous</a>.</p>
+  </div>
+  <form name="commande-martin" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="commande-martin">
+    <p class="hp"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label for="o-nom">Votre nom*<input id="o-nom" name="nom" required autocomplete="name"></label>
+    <label for="o-tel">Téléphone*<input id="o-tel" name="telephone" type="tel" required autocomplete="tel"></label>
+    <label for="o-cmd" class="full">Votre commande*<textarea id="o-cmd" name="commande" required placeholder="Ex. 2 baguettes tradition et un gâteau pour 8 personnes"></textarea></label>
+    <label for="o-date">Jour de retrait*<input id="o-date" name="retrait" type="date" required></label>
+    <div class="full"><button class="btn" type="submit">Envoyer ma commande</button><p class="ok" role="status"></p></div>
+  </form>
+</div></section>
+
+<section class="info" id="infos"><div class="wrap">
+  <h2>Horaires et adresse</h2>
+  <div class="grid">
+    <div>
+      <table class="hours">
+        <caption class="vh">Horaires d'ouverture</caption>
+        <tbody id="week">
+          <tr data-d="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
+          <tr data-d="2"><th scope="row">Mardi</th><td>7 h – 19 h 30</td></tr>
+          <tr data-d="3"><th scope="row">Mercredi</th><td>7 h – 19 h 30</td></tr>
+          <tr data-d="4"><th scope="row">Jeudi</th><td>7 h – 19 h 30</td></tr>
+          <tr data-d="5"><th scope="row">Vendredi</th><td>7 h – 19 h 30</td></tr>
+          <tr data-d="6"><th scope="row">Samedi</th><td>7 h – 19 h 30</td></tr>
+          <tr data-d="0"><th scope="row">Dimanche</th><td>7 h – 13 h</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Horaires d'exemple, à confirmer.</p>
+    </div>
+    <dl class="contact">
+      <dt>Adresse</dt><dd class="tbc">[Adresse à fournir], Lyon</dd>
+      <dd class="lnk"><a class="tlink" href="https://www.google.com/maps/search/?api=1&amp;query=Boulangerie+Martin+Lyon" target="_blank" rel="noopener">Ouvrir dans Google Maps</a></dd>
+      <dt>Téléphone</dt><dd class="tbc">[Téléphone à fournir]</dd>
+    </dl>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="stripes" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="mark">Boulangerie Martin</span>
+    <details><summary>Mentions légales</summary><p>[À FOURNIR : raison sociale, adresse, SIRET, hébergeur.]</p></details>
+    <p>Site réalisé par <a href="https://admirable-babka-d81ef6.netlify.app/">Agence Web</a></p>
+  </div>
+</footer>
+<div class="dock" aria-label="Actions rapides"><a class="btn" href="#infos">Appeler</a><a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Boulangerie+Martin+Lyon" target="_blank" rel="noopener">Itinéraire</a></div>
+
+<script>
+{
+// opening hours (example data, to confirm with the client): day 0 = Sunday, [open, close] in minutes
+const H={0:[420,780],1:null,2:[420,1170],3:[420,1170],4:[420,1170],5:[420,1170],6:[420,1170]};
+const fmt=m=>`${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0'):''}`;
+const now=new Date(),d=now.getDay(),t=now.getHours()*60+now.getMinutes(),h=H[d];
+const days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+document.getElementById('today').textContent="Aujourd'hui, "+days[d];
+document.querySelector(`#week tr[data-d="${d}"]`).classList.add('today');
+const open=h&&t>=h[0]&&t<h[1];
+// next opening: first day (from today) whose opening time is still ahead
+let next='';for(let k=0;k<8&&!open;k++){const dd=(d+k)%7,x=H[dd];if(x&&(k>0||t<x[0])){next=(k===0?"aujourd'hui":k===1?'demain':days[dd])+' à '+fmt(x[0]);break}}
+document.getElementById('status').textContent=open?`Ouvert jusqu'à ${fmt(h[1])}`:`Fermé, ouvre ${next}`;
+
+// shortcut: mockup only, the form is not sent anywhere until the site is on Netlify
+const f=document.querySelector('form');
+if(!/netlify\.app$/.test(location.hostname))f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.ok').textContent="Aperçu : rien n'a été envoyé."});
+}
+</script>
+</body>
+</html>

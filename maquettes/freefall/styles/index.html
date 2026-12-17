@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freefall : trois styles de page d'accueil (maquette)</title>
+<meta name="description" content="Trois directions différentes pour la page d'accueil de Freefall : couleurs, typographie et architecture.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icon-64.png">
+<style>
+@font-face{font-family:"Big Shoulders";src:url(../fonts/bigshoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{background:#e7eded;color:#081e1c;font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;padding:48px clamp(20px,5vw,72px) 64px}
+h1{font:700 clamp(30px,4vw,52px)/1.05 "Big Shoulders",sans-serif;letter-spacing:-.02em;max-width:22ch}
+.lead{margin-top:12px;color:#455d5b;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;max-width:1400px}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #bececd}
+a.card:hover,a.card:focus-visible{outline:2px solid #081e1c;outline-offset:2px}
+a.card img{width:100%;height:auto;border-bottom:1px solid #bececd}
+.card div{padding:18px 20px 22px}
+.card h2{font:700 22px "Big Shoulders",sans-serif}
+.card p{margin-top:6px;color:#455d5b;font-size:16px}
+.card dl{margin-top:12px;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.card dt{color:#455d5b}.card dd{margin:0}
+.back{display:inline-block;margin-top:40px;padding:12px 0;color:#081e1c}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Trois directions pour la page d'accueil de Freefall</h1>
+  <p class="lead">Même contenu, tiré du README. Couleurs, typographie et architecture changent complètement d'une version à l'autre. Maquettes non officielles.</p>
+  <div class="grid">
+    <a class="card" href="a/">
+      <img src="media/apercu-a.webp" width="960" height="600" alt="Aperçu du style A : fond bleu outremer, titre géant en capitales « Vous parlez. Il clique. »">
+      <div><h2>A. Le récit</h2><p>Bleu outremer, grandes capitales larges. Un écran reste fixe pendant que quatre étapes défilent à côté.</p>
+      <dl><dt>Police</dt><dd>Archivo, en largeur étendue</dd><dt>Architecture</dt><dd>Récit au défilement, page courte</dd></dl></div>
+    </a>
+    <a class="card" href="b/">
+      <img src="media/apercu-b.webp" width="960" height="600" alt="Aperçu du style B : fond orange, titre géant condensé « Lâchez la souris. »">
+      <div><h2>B. La chute</h2><p>Orange vif et noir, capitales condensées. La goutte tombe le long d'une ligne pendant que les étapes défilent de part et d'autre.</p>
+      <dl><dt>Police</dt><dd>Big Shoulders et Instrument Sans</dd><dt>Architecture</dt><dd>Axe vertical, du saut à l'atterrissage</dd></dl></div>
+    </a>
+    <a class="card" href="c/">
+      <img src="media/apercu-c.webp" width="960" height="600" alt="Aperçu du style C : fond gris clair, titre « Maintenez. Parlez. Relâchez, il agit. » et deux grosses touches de clavier noires.">
+      <div><h2>C. Le raccourci</h2><p>Gris aluminium, touches noires et vert citron. On maintient une vraie touche pour essayer, puis les panneaux glissent à l'horizontale.</p>
+      <dl><dt>Police</dt><dd>Anybody et Onest</dd><dt>Architecture</dt><dd>Démo en héros, défilement horizontal</dd></dl></div>
+    </a>
+  </div>
+  <a class="back" href="../">Le site complet utilise le style B : voir le site</a>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merci, Agence Web</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/mes-sites/agence/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/mes-sites/agence/fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* same look as the home page: white, ink, Radio Canada, square corners (absolute paths: the 404 is served at any URL) */
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 500;font-display:swap;src:url(/mes-sites/agence/fonts/radio-canada-latin.woff2) format("woff2")}
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:600;font-display:swap;src:url(/mes-sites/agence/fonts/radio-canada-big-latin.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:grid;align-items:center;padding:32px clamp(20px,6vw,96px);background:#fff;color:#081e1c;font:400 17px/1.55 "Radio Canada",system-ui,sans-serif}
+main{max-width:640px}
+.logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-bottom:48px;font:600 19px/1 "Radio Canada Big",system-ui,sans-serif;color:#081e1c;text-decoration:none}
+.logo i{width:11px;height:11px;border-radius:50%;background:#b84c27}
+.big{font:600 clamp(96px,20vw,180px)/.9 "Radio Canada Big",system-ui,sans-serif;letter-spacing:-.04em;margin-bottom:16px;color:#081e1c}
+h1{font:600 clamp(34px,5.4vw,56px)/1.03 "Radio Canada Big",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+p,ol{color:#455d5b;margin:0 0 16px}
+ol{padding-left:1.2em;margin-bottom:32px}
+li{padding:4px 0}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;margin-top:16px;background:#081e1c;color:#fff;font-weight:500;text-decoration:none;transition:transform 140ms cubic-bezier(.23,1,.32,1),background-color 160ms cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#1f3d3a}}
+:focus-visible{outline:3px solid #081e1c;outline-offset:2px;box-shadow:0 0 0 7px #eed443}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/mes-sites/agence/"><i></i>Agence Web</a>
+  <h1>Merci, demande bien reçue.</h1>
+  <p>On vous recontacte sous 24 h. Voici la suite&nbsp;:</p>
+  <ol><li>Un court échange pour comprendre votre activité.</li><li>Votre maquette gratuite sous 48 h.</li><li>Vous décidez, sans engagement.</li></ol>
+  <a class="btn" href="/mes-sites/agence/">Retour au site</a>
+</main>
+</body>
+</html>

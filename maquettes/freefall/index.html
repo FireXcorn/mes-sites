@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freefall&nbsp;: lâchez la souris, parlez à votre Mac (maquette)</title>
+<meta name="description" content="Freefall est un agent voix et écran gratuit et open source pour Mac. Vous maintenez un raccourci, vous dites ce que vous voulez, il le fait dans vos apps.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Freefall : lâchez la souris, parlez à votre Mac (maquette)">
+<meta property="og:description" content="Freefall est un agent voix et écran gratuit et open source pour Mac. Vous maintenez un raccourci, vous dites ce que vous voulez, il le fait dans vos apps.">
+<meta property="og:url" content="https://firexcorn.github.io/freefall-maquette/">
+<meta property="og:image" content="https://firexcorn.github.io/freefall-maquette/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-64.png">
+<link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="0 0 40 40"><path d="M3 3 26.5 9.6A14 14 0 1 1 9.6 26.5Z" fill="#1A0B05"/><ellipse cx="17" cy="17" rx="6" ry="3.6" transform="rotate(-45 17 17)" fill="#fff" opacity=".25"/></symbol></svg>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html" aria-label="Freefall, accueil"><svg aria-hidden="true"><use href="#g"/></svg>Freefall</a>
+    <nav aria-label="Navigation principale"><a href="commandes.html">Commandes</a><a href="installer.html">Installer</a><a href="https://github.com/walidboulanouar/freefall">Code source</a></nav>
+    <a class="btn" href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">Télécharger pour Mac</a>
+  </header>
+</div>
+<main id="contenu">
+  <section class="top" aria-labelledby="titre">
+    <h1 id="titre" class="disp"><span>Lâchez</span><span class="r">la souris.</span></h1>
+    <div class="foot">
+      <p>Freefall est un agent voix et écran pour Mac, gratuit et open source. Vous maintenez un raccourci, vous dites ce que vous voulez, il le fait dans vos apps.</p>
+      <a class="btn" href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">Télécharger pour Mac</a>
+    </div>
+  </section>
+
+  <section class="wrap fall" aria-label="Comment il travaille">
+    <div class="axis" aria-hidden="true"><svg><use href="#g"/></svg></div>
+    <article class="blk l">
+      <h2 class="disp">Maintenez ⌃&nbsp;Espace, parlez</h2>
+      <p>Le micro n'est ouvert que pendant que le raccourci est maintenu. Vous relâchez, il agit.</p>
+    </article>
+    <article class="blk r">
+      <h2 class="disp">Les ordres simples partent sans modèle</h2>
+      <p>Il reconnaît ces phrases lui-même, sans clé ni réseau. Elles passent quand même par la barrière de sécurité.</p>
+      <ul class="phr">
+        <li><b>scroll down</b><span>fait défiler vers le bas</span></li>
+        <li><b>next tab</b><span>passe à l'onglet suivant</span></li>
+        <li><b>open Safari</b><span>ouvre une app</span></li>
+        <li><b>again</b><span>refait le dernier défilement</span></li>
+      </ul>
+      <a class="more" href="commandes.html">Toutes les commandes</a>
+    </article>
+    <article class="blk l">
+      <p class="big">23&nbsp;ms</p>
+      <h2 class="disp">Il agit pendant que vous parlez encore</h2>
+      <p>Médiane entre le relâchement des touches et la première action, pour un ordre instantané&nbsp;: 20 essais hors ligne sur un M1 Pro, avec une app simulée.</p>
+      <p class="src">Source&nbsp;: <a href="https://github.com/walidboulanouar/freefall/blob/main/BENCHMARKS.md">BENCHMARKS.md</a></p>
+    </article>
+    <article class="blk r">
+      <h2 class="disp">Quatre modes</h2>
+      <p>Selon ce que vous lui laissez faire.</p>
+      <div class="modes">
+        <div><b>Dry-run</b><p>Il montre où il agirait. Il ne clique sur rien.</p></div>
+        <div><b>Background</b><p>Par défaut. Il travaille dans l'app ciblée, votre pointeur ne bouge jamais.</p></div>
+        <div><b>Drive</b><p>Vraie souris, vrai clavier. À autoriser dans les réglages.</p></div>
+        <div><b>Guide</b><p>Il explique, pointe, entoure. Il ne clique ni ne tape jamais.</p></div>
+      </div>
+    </article>
+    <article class="blk l">
+      <h2 class="disp">Avec le modèle de votre choix</h2>
+      <p>OpenAI, Anthropic, Gemini, OpenRouter, DeepSeek, un modèle local avec Ollama, LM Studio ou vLLM, ou votre forfait ChatGPT. Les clés sont lues au moment de l'appel et jamais écrites sur le disque.</p>
+    </article>
+  </section>
+
+  <section class="night net" aria-labelledby="t-net">
+    <div class="wrap">
+      <h2 id="t-net" class="disp">Le parachute</h2>
+      <p class="lead">Ce qui le retient avant qu'il fasse une bêtise.</p>
+      <ul class="cords">
+        <li><b>Il demande avant</b><p>Avant d'envoyer, de supprimer, de payer ou de saisir un mot de passe&nbsp;: un compte à rebours, avec Annuler et Maintenant.</p></li>
+        <li><b>Échap deux fois</b><p>En moins d'une seconde, tout s'arrête. Toucher la souris ou le clavier le met en pause.</p></li>
+        <li><b>Un premier essai à blanc</b><p>Le premier lancement est un dry-run&nbsp;: il montre où il cliquerait, sans rien toucher.</p></li>
+        <li><b>Les clés au trousseau</b><p>Données au seul processus local, jamais sur le réseau ni dans un journal.</p></li>
+        <li><b>La voix sur le Mac</b><p>Avec une transcription locale (Parakeet, Canary, Whisper), l'audio ne sort pas.</p></li>
+        <li><b>Un mode privé</b><p>Seule l'app choisie est capturée, le reste est masqué. Les mots de passe ne sont jamais lus.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap land" aria-labelledby="t-land">
+    <svg class="splash" aria-hidden="true"><use href="#g"/></svg>
+    <h2 id="t-land" class="disp">Atterrissage</h2>
+    <div class="cmd"><code id="c1">curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh</code><button class="copy" data-copy="c1">Copier</button></div>
+    <p class="note">Le script vérifie l'empreinte SHA-256 avant d'installer, sans sudo. Ou prenez l'<a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">image disque</a>, et suivez <a href="installer.html">le guide d'installation</a>.</p>
+    <ul><li>macOS 14 ou plus, puce Apple</li><li>Licence MIT</li><li>Gratuit, vous payez votre modèle</li></ul>
+  </section>
+</main>
+<div class="wrap"><footer><p>Maquette non officielle, faite à partir du dépôt public. Site officiel&nbsp;: <a href="https://freefall.run">freefall.run</a></p><nav aria-label="Pied de page"><a href="commandes.html">Commandes</a><a href="installer.html">Installer</a><a href="https://github.com/walidboulanouar/freefall/releases">Versions</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav></footer></div>
+<script src="main.js?v=4"></script>
+</body>
+</html>

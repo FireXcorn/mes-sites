@@ -1,0 +1,61 @@
+/* guides: same look as the home page (white, ink, yellow for « Demander ma maquette », Radio Canada, square corners) */
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 500;font-display:swap;src:url(/mes-sites/agence/fonts/radio-canada-latin.woff2) format("woff2")}
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:600;font-display:swap;src:url(/mes-sites/agence/fonts/radio-canada-big-latin.woff2) format("woff2")}
+:root{--ground:#fff;--surface:#e7f4f4;--line:#bececd;--ink:#081e1c;--muted:#455d5b;--accent:#eed443;--logo:#b84c27;--ease:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,4vw,48px);--head:"Radio Canada Big","Radio Canada",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.6 "Radio Canada",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;padding:12px 16px;background:var(--ink);color:#fff}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 7px var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 17px/1.2 "Radio Canada",system-ui,sans-serif;text-decoration:none;transition:transform 140ms var(--ease),background-color 160ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.btn.go:hover{background:#dcc02c;border-color:#dcc02c}.links a:hover,.glist a:hover h2,footer a:hover{text-decoration:underline;text-decoration-thickness:2px}}
+nav.top{border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-right:auto;font:600 19px/1 var(--head);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--logo);flex:none}
+.links{display:flex}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:16px;text-decoration:none;text-underline-offset:6px}
+.links a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+nav.top .btn{min-height:44px;padding:0 18px;font-size:16px}
+main.wrap{padding-top:48px;padding-bottom:96px}
+.crumbs{font-size:15px;color:var(--muted);margin-bottom:32px}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+article,.gh,main>.lead,.glist,.cta{max-width:68ch}
+h1,h2{font-family:var(--head);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.05;margin:0 0 16px}
+h2{font-size:28px;line-height:1.15;margin:48px 0 12px}
+.meta{color:var(--muted);font-size:15px;margin:0 0 32px}
+.lead{font-size:21px;line-height:1.5;margin:0 0 16px}
+p{margin:0 0 16px}
+ul,ol{padding-left:1.3em;margin:0 0 16px}
+li{margin-bottom:8px}
+.glist{list-style:none;padding:0;margin-top:48px;border-bottom:1px solid var(--line)}
+.glist li{margin:0;border-top:1px solid var(--line)}
+.glist a{display:block;padding:24px 0;text-decoration:none}
+.glist h2{margin:0 0 8px}
+.glist p{margin:0;color:var(--muted)}
+.cta{margin-top:64px;padding:32px;background:var(--surface)}
+.cta-t{font:600 28px/1.15 var(--head);letter-spacing:-.02em;margin-bottom:8px}
+footer{background:var(--ink);color:#e7f4f4;padding:48px 0 64px;font-size:15px}
+footer a{color:#fff;text-underline-offset:5px}
+footer .logo{color:#fff;margin-bottom:12px}
+.fnav{display:flex;flex-wrap:wrap;gap:0 16px}
+.fnav a{display:inline-flex;align-items:center;min-height:44px}
+footer :focus-visible{outline-color:#fff}
+@media(max-width:600px){
+  body{font-size:17px}
+  .links a:not([href="/mes-sites/agence/guides/"]){display:none}
+  nav.top .btn{display:none}
+  nav.top .wrap{height:60px}
+  main.wrap{padding-top:32px}
+  h2{font-size:24px;margin-top:40px}
+  .lead{font-size:19px}
+  .cta{padding:24px 20px}
+  .cta .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}}

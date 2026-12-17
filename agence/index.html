@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agence Web, création de sites</title>
+<meta name="claude:search" content="Site d'une agence de création de sites web pour commerces et artisans. Haut de page construit autour d'une étiquette de prix jaune (100 €, 300 €, 15 € par mois, nom de domaine, TVA non applicable), ce que l'agence ne promettra jamais, les services en lignes, l'étude de cas Console Launcher, un tableau comparatif des prix, la méthode en quatre délais, un audit gratuit, une FAQ et un formulaire de contact.">
+<meta name="description" content="Sites web pour commerces et artisans, partout dans le monde. Maquette offerte avant tout paiement, site en ligne en 7 jours, dès 100 €.">
+<link rel="canonical" href="https://admirable-babka-d81ef6.netlify.app/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agence Web, votre commerce mérite d'être trouvé">
+<meta property="og:description" content="Sites pour commerces et artisans. Maquette offerte, en ligne en 7 jours, dès 100 €.">
+<meta property="og:image" content="https://admirable-babka-d81ef6.netlify.app/og.png">
+<meta property="og:url" content="https://admirable-babka-d81ef6.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/radio-canada-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://admirable-babka-d81ef6.netlify.app/#org","name":"Agence Web","url":"https://admirable-babka-d81ef6.netlify.app/","logo":"https://admirable-babka-d81ef6.netlify.app/favicon.svg","image":"https://admirable-babka-d81ef6.netlify.app/og.png","description":"Création et refonte de sites web pour commerces et artisans, partout dans le monde.","email":"alimoez889@gmail.com","contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"alimoez889@gmail.com","availableLanguage":"fr"}},{"@type":"WebSite","@id":"https://admirable-babka-d81ef6.netlify.app/#site","url":"https://admirable-babka-d81ef6.netlify.app/","name":"Agence Web","inLanguage":"fr","publisher":{"@id":"https://admirable-babka-d81ef6.netlify.app/#org"}},{"@type":"ProfessionalService","@id":"https://admirable-babka-d81ef6.netlify.app/#service","name":"Agence Web","url":"https://admirable-babka-d81ef6.netlify.app/","image":"https://admirable-babka-d81ef6.netlify.app/og.png","priceRange":"€","provider":{"@id":"https://admirable-babka-d81ef6.netlify.app/#org"},"makesOffer":[{"@type":"Offer","name":"Site Essentiel","price":"100","priceCurrency":"EUR"},{"@type":"Offer","name":"Site Pro ou boutique en ligne","price":"300","priceCurrency":"EUR"},{"@type":"Offer","name":"Suivi mensuel","price":"15","priceCurrency":"EUR"}]},{"@type":"FAQPage","@id":"https://admirable-babka-d81ef6.netlify.app/#faq","mainEntity":[{"@type":"Question","name":"Je n'y connais rien en informatique, c'est un problème ?","acceptedAnswer":{"@type":"Answer","text":"Non. Vous envoyez vos infos et quelques photos, on fait le reste."}},{"@type":"Question","name":"Et si la maquette ne me plaît pas ?","acceptedAnswer":{"@type":"Answer","text":"On la reprend avec vos remarques. Si elle ne vous convient toujours pas, vous ne payez rien."}},{"@type":"Question","name":"Pourquoi des prix aussi bas ?","acceptedAnswer":{"@type":"Answer","text":"Ce sont des prix de lancement, sans les frais d'une grosse agence."}}]}]}
+</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("fx")</script>
+<style>
+@font-face{font-family:"Radio Canada";font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/radio-canada-latin.woff2) format("woff2")}
+@font-face{font-family:"Radio Canada Big";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/radio-canada-big-latin.woff2) format("woff2")}
+:root{--ground:#fff;--surface:#e7f4f4;--line:#bececd;--ink:#081e1c;--muted:#455d5b;--accent:#eed443;--on-accent:#081e1c;--field:#eed443;--on-field:#081e1c;--logo:#b84c27;
+  --ease:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,4vw,48px);--head:"Radio Canada Big","Radio Canada",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.55 "Radio Canada",system-ui,sans-serif}
+.crit em{font-variant-numeric:tabular-nums} /* this font also widens spaces under tnum, so only here */
+h1,h2,h3,.big{font-family:var(--head);font-weight:600;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,78px);line-height:1.03}
+h2{font-size:38px;line-height:1.1}
+h3{font-size:24px;line-height:1.2}
+p,ul,ol,dl,dd,figure{margin:0}
+a{color:inherit}
+small,.small{font-size:14px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.col{max-width:65ch}
+.mut{color:var(--muted)}
+section{padding:96px 0 64px}
+section h2{margin-bottom:32px}
+.sub{margin:-16px 0 32px;color:var(--muted)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;padding:12px 16px;background:var(--ink);color:#fff}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 7px var(--accent)}
+
+/* one button shape; the accent fill belongs to « Demander ma maquette » only */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 17px/1.2 "Radio Canada",system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;
+  transition:transform 140ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.morph:disabled{opacity:1;cursor:default}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.field .btn.go{background:var(--on-field);border-color:var(--on-field);color:var(--field)}
+.btn.line{background:transparent;color:var(--ink)}
+.tlink{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+@media(hover:hover) and (pointer:fine){
+  .btn:hover{background:#1f3d3a}
+  .btn.go:hover{background:#dcc02c;border-color:#dcc02c}
+  .field .btn.go:hover{background:#1f3d3a}
+  .btn.line:hover{background:var(--surface)}
+  .tlink:hover,.links a:hover,footer a:hover{text-decoration-thickness:2px}
+}
+
+/* header */
+nav.top{position:sticky;top:0;z-index:20;background:var(--ground);border-bottom:1px solid var(--line);transition:transform 200ms var(--ease)}
+nav.top.hide{transform:translateY(-100%)}
+nav.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-right:auto;font:600 19px/1 var(--head);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--logo);flex:none}
+.links{display:flex}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:16px;text-decoration:none;text-underline-offset:6px}
+.links a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+nav.top .btn{min-height:44px;padding:0 18px;font-size:16px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--ink);background:none;cursor:pointer;padding:0}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;margin:auto;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+dialog.menu{width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:16px var(--pad) 32px;background:var(--ground);color:var(--ink)}
+dialog.menu .row{display:flex;justify-content:space-between;align-items:center}
+dialog.menu .close{width:44px;height:44px;border:1px solid var(--ink);background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+dialog.menu nav{display:grid;margin:32px 0}
+dialog.menu nav a{padding:12px 0;border-bottom:1px solid var(--line);font:600 30px/1.2 var(--head);text-decoration:none}
+
+/* first screen: the price tag */
+.hero{padding:64px 0 96px}
+.hero .grid{align-items:end;row-gap:48px}
+.hl{grid-column:1/8}
+.where{margin-bottom:24px;color:var(--muted)}
+.hero .lead{margin-top:24px;max-width:36ch;font-size:20px;line-height:1.45}
+.hero .tlink{margin-top:16px}
+.proof{display:flex;align-items:center;gap:16px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line);max-width:46ch;font-size:15px;line-height:1.45;color:var(--muted)}
+.proof b{font:600 40px/1 var(--head);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.tag{grid-column:8/13;position:relative;padding:48px 40px 40px;background:var(--field);color:var(--on-field)}
+.tag::before{content:"";position:absolute;top:18px;left:18px;width:14px;height:14px;border-radius:50%;background:var(--ground)}
+.tag-k{font-size:17px}
+.tag-p{white-space:nowrap;font-size:clamp(80px,8.4vw,132px);line-height:.9;letter-spacing:-.04em;margin:8px 0 24px}
+.tag dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid rgba(8,30,28,.3)}
+.tag dd{font:600 26px/1.1 var(--head);letter-spacing:-.01em;white-space:nowrap}
+.tag-f{padding:12px 0 24px;border-top:1px solid rgba(8,30,28,.3);font-size:14px}
+.tag .btn{width:100%}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes fade{from{opacity:0}}
+.tag dl div,.tag-f,.tag .btn{animation:rise 600ms var(--ease) both}
+.tag dl div:nth-child(1){animation-delay:120ms}.tag dl div:nth-child(2){animation-delay:200ms}.tag dl div:nth-child(3){animation-delay:280ms}
+.tag-f{animation-delay:360ms}.tag .btn{animation-delay:440ms}
+
+/* what we will never do */
+.never{border-top:1px solid var(--line)}
+.never h2{font-size:clamp(34px,4.6vw,64px);line-height:1.05;max-width:20ch;margin-bottom:48px}
+.never .col p+p{margin-top:16px}
+
+/* services as rows */
+.rows{border-bottom:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:5fr 4fr 3fr;gap:24px;align-items:baseline;padding:32px 0;border-top:1px solid var(--line)}
+.srow h3{font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+.srow .fact{text-align:right;font-size:20px}
+.srow .fact.big{font-size:clamp(34px,4vw,56px);line-height:1;white-space:nowrap}
+.srow .fact small{display:block;margin-top:8px;font:400 14px/1.4 "Radio Canada",system-ui,sans-serif;letter-spacing:0;color:var(--muted)}
+.search{display:inline-block;padding:10px 14px;border:1px solid var(--muted);font-size:16px}
+
+/* case study */
+.shot{display:block;border:1px solid var(--line);margin-bottom:32px}
+.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.facts dt{color:var(--muted)}
+#realisation h3{margin-bottom:16px}
+
+/* prices: one comparison table */
+.tw{overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;text-align:left}
+.cmp th,.cmp td{padding:16px 16px 16px 0;border-top:1px solid var(--line);vertical-align:top}
+.cmp thead th{border-top:0;font:600 22px/1.2 var(--head)}
+.cmp thead .big{display:block;font-size:clamp(44px,5vw,72px);line-height:1;letter-spacing:-.03em;margin-top:8px}
+.cmp thead small{font:400 14px/1.4 "Radio Canada",system-ui,sans-serif;color:var(--muted)}
+.cmp tbody th{width:30%;font-weight:500}
+.cmp tfoot td{border-top:1px solid var(--line)}
+.both{margin-top:24px;max-width:75ch}
+.suivi{display:grid;grid-template-columns:3fr 2fr 5fr auto;gap:24px;align-items:center;margin-top:48px;padding:32px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.suivi .big{font-size:44px;line-height:1;white-space:nowrap}
+.suivi .big small{font:400 15px "Radio Canada",system-ui,sans-serif;color:var(--muted);letter-spacing:0}
+.note{margin-top:24px;font-size:14px;color:var(--muted)}
+
+/* method: four delays */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps li{padding:0 24px 0 0}
+.steps li+li{padding-left:24px;border-left:1px solid var(--line)}
+.steps .big{display:block;font-size:clamp(36px,4vw,56px);line-height:1;margin-bottom:16px}
+.steps b{display:block;font-weight:500;margin-bottom:4px}
+.steps p{color:var(--muted)}
+
+/* audit block */
+.surface{background:var(--surface)}
+.a-t{grid-column:1/7}
+.a-t .lead{font-size:20px;line-height:1.45;max-width:40ch}
+.ticks{list-style:none;padding:0;margin:24px 0 32px}
+.ticks li{padding:8px 0 8px 28px;position:relative;border-top:1px solid var(--line)}
+.ticks li::before{content:"✓";position:absolute;left:0;font-weight:500}
+.report{grid-column:8/13;align-self:start;padding:32px;background:var(--ground);border:1px solid var(--line)}
+.rtop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.score{font:600 64px/1 var(--head);letter-spacing:-.03em;color:var(--ink)}
+.score small{font-size:20px;color:var(--muted)}
+.crit{display:grid;gap:12px;padding:24px 0}
+.crit div{display:grid;grid-template-columns:96px 1fr 48px;gap:12px;align-items:center;font-size:15px}
+.crit .t{height:8px;border:1px solid var(--muted)}
+.crit .t i{display:block;height:100%;width:var(--w);background:var(--ink)}
+.crit em{font-style:normal;text-align:right}
+.report ol{padding-left:20px;border-top:1px solid var(--line);padding-top:16px;font-size:15px;display:grid;gap:8px}
+
+/* questions */
+.faq{max-width:65ch;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px;padding:16px 0;font-weight:500;font-size:18px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:600 26px/1 var(--head)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 16px;color:var(--muted)}
+
+/* contact */
+.contact{border-top:1px solid var(--line)}
+.contact .grid{row-gap:32px}
+.c-t{grid-column:1/5}
+.c-t ul{list-style:none;padding:0;margin-top:8px}
+.c-t li{padding:12px 0;border-top:1px solid var(--line)}
+.c-t li b{display:block;font-weight:500}
+.mail{display:grid;margin-top:24px;color:var(--muted)}
+.mail .tlink{color:var(--ink);overflow-wrap:anywhere}
+form.cform{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form .full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0}
+legend{padding:0;margin-bottom:12px;font-weight:500}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{position:relative}
+.choices input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choices span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--muted);font-size:16px;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.choices input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.choices input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 7px var(--accent)}
+form.cform>label{display:grid;gap:6px;font-weight:500;font-size:16px}
+input,textarea{width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--muted);border-radius:0;background:var(--ground);color:var(--ink);font:400 17px/1.4 "Radio Canada",system-ui,sans-serif}
+textarea{min-height:120px;resize:vertical}
+input:user-invalid{border-color:#b3261e;border-width:2px}
+.hp{position:absolute;left:-9999px}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.morph{position:relative;overflow:hidden;transition:width 240ms var(--ease),transform 140ms var(--ease),background-color 160ms var(--ease)}
+.morph .lbl{transition:opacity 120ms var(--ease);white-space:nowrap}
+.morph[data-state=sending] .lbl{opacity:0}
+.morph[data-state=sending]::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:spin 700ms linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.ok{font-weight:500}
+.small.full{color:var(--muted)}
+
+/* footer */
+footer{background:var(--ink);color:#e7f4f4;padding:96px 0 48px}
+footer a{color:#fff;text-underline-offset:5px}
+.sign{font:600 clamp(48px,8vw,120px)/.95 var(--head);letter-spacing:-.03em;margin-bottom:64px}
+footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;font-size:15px}
+footer .logo{color:#fff;margin-bottom:12px}
+.fnav{display:flex;flex-wrap:wrap;gap:0 16px;margin-bottom:12px}
+.fnav a{display:inline-flex;align-items:center;min-height:44px}
+footer summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+footer details p{color:#bfd4d2}
+footer :focus-visible{outline-color:#fff}
+
+.dock{display:none}
+
+/* ---------- motion: everything plays once, transform/opacity only, only under .fx (set when motion is allowed) ---------- */
+:root{--spring:linear(0,.25 7%,.63 17%,.92 28%,1.04 38%,1.06 46%,1.02 60%,1)}
+/* words rise from a mask line (h1 on load, h2 and the footer line on scroll) */
+.fx .split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .06em .12em;margin:0 -.06em -.12em}
+.fx .split .w>span{display:inline-block;transform:translateY(110%);transition:transform 800ms var(--ease);transition-delay:calc(var(--d,0)*45ms)}
+.fx .split.in .w>span{transform:none}
+/* the price tag swings on its hole, then settles */
+@keyframes swing{0%{opacity:0;transform:rotate(6deg)}25%{opacity:1;transform:rotate(-2.5deg)}50%{transform:rotate(1deg)}75%{transform:rotate(-.4deg)}100%{transform:none}}
+.fx .tag{transform-origin:25px 25px;animation:swing 1300ms var(--ease) 150ms both}
+/* service rows: the rule draws from the left, then the row rises */
+.fx .srow{position:relative;border-top-color:transparent}
+.fx .srow::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 900ms var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.fx .srow>*{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease),transform 700ms var(--ease);transition-delay:calc(var(--i,0)*90ms + 200ms)}
+.fx .srow.in::before{transform:none}.fx .srow.in>*{opacity:1;transform:none}
+/* the real site straightens as it comes into view (desktop) */
+.shot{transform-origin:50% 100%}
+/* prices roll up from their line */
+.fx .roll{display:inline-block;overflow:hidden;vertical-align:bottom}
+.fx .roll>span{display:inline-block;transform:translateY(105%);transition:transform 900ms var(--spring);transition-delay:calc(var(--d,0)*120ms)}
+.fx .roll.in>span{transform:none}
+/* method: a line runs under the four delays and lights each step as it passes */
+@media(min-width:861px){
+  .fx .steps{position:relative;padding-top:36px}
+  .fx .steps::before,.fx .steps::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--line)}
+  .fx .steps::after{background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1600ms cubic-bezier(.45,0,.25,1)}
+  .fx .steps.in::after{transform:none}
+  .fx .steps li{position:relative}
+  .fx .steps li::before{content:"";position:absolute;top:-36px;left:0;width:14px;height:14px;border-radius:50%;background:var(--ground);border:2px solid var(--line);transition:background-color 300ms var(--ease),border-color 300ms var(--ease),transform 500ms var(--spring)}
+  .fx .steps li+li::before{left:24px}
+  .fx .steps li.hit::before{background:var(--accent);border-color:var(--ink);transform:scale(1.25)}
+}
+.fx .steps .big{transition:color 300ms var(--ease)}
+.fx .steps li:not(.hit) .big{color:var(--muted)}
+/* audit example: the bars fill and the score counts up to the value printed */
+.fx .crit .t i{transform:scaleX(0);transform-origin:left;transition:transform 900ms var(--ease);transition-delay:calc(var(--i,0)*120ms + 200ms)}
+.fx .report.in .crit .t i{transform:none}
+/* questions: the answer slides in under its question */
+.fx .faq details[open] p{animation:rise 350ms var(--ease)}
+
+@media(max-width:860px){
+  .grid{display:block}
+  .tag{margin-top:40px}
+  .report{margin-top:40px}
+  form.cform{margin-top:8px}
+  .steps{grid-template-columns:1fr 1fr;row-gap:32px}
+  .steps li:nth-child(3){padding-left:0;border-left:0}
+  .suivi{grid-template-columns:1fr auto}
+  .suivi p:not(.big),.suivi .btn{grid-column:1/-1}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  section{padding:64px 0 48px}
+  h2{font-size:30px}
+  .links,nav.top .btn{display:none}
+  .burger{display:block}
+  nav.top .wrap{height:60px}
+  .hero{padding:32px 0 64px}
+  h1{font-size:36px}
+  .where{margin-bottom:16px;font-size:15px}
+  .hero .lead{font-size:18px;margin-top:16px}
+  .proof b{font-size:32px}
+  .tag{padding:40px 20px 20px}
+  .tag-p{font-size:96px}
+  .tag dd{font-size:22px}
+  .tag dt{font-size:15px}
+  .srow{grid-template-columns:1fr;gap:8px;padding:24px 0}
+  .srow .fact{text-align:left;margin-top:8px}
+  .cmp{font-size:15px}
+  .cmp th,.cmp td{padding:12px 8px 12px 0}
+  .cmp thead th{font-size:18px}
+  .cmp thead .big{font-size:36px}
+  .cmp tbody th{width:28%}
+  .cmp .btn{padding:0 12px;font-size:15px}
+  .report{padding:20px}
+  .crit div{grid-template-columns:80px 1fr 44px}
+  form.cform{grid-template-columns:1fr}
+  footer{padding:64px 0 120px}
+  footer .cols{grid-template-columns:1fr}
+  /* hero: price tag right after the promise, proof after the tag */
+  .hero .grid{display:flex;flex-direction:column;align-items:flex-start;row-gap:0}
+  .tag,.proof{align-self:stretch}
+  .hl{display:contents}
+  .tag{order:1;margin-top:32px}
+  .proof{order:2}
+  /* table: each row label on its own line, the two plans side by side under it */
+  .cmp,.cmp thead,.cmp tbody,.cmp tfoot{display:block}
+  .cmp tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;border-top:1px solid var(--line)}
+  .cmp thead tr{border-top:0}
+  .cmp tbody th{grid-column:1/-1;width:auto;padding:12px 0 0;border:0;color:var(--muted);font-size:14px}
+  .cmp th,.cmp td{border:0}
+  .cmp thead td,.cmp tfoot td:first-child{display:none}
+  .cmp tfoot tr{padding-top:8px}
+  .cmp .btn{width:100%}
+  /* method: 2 by 2 */
+  .steps{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .steps li,.steps li+li{padding:16px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .steps .big{font-size:32px;margin-bottom:8px}
+  .send .btn{width:100%}
+  .choices{display:grid;grid-template-columns:1fr 1fr}
+  .choices span{width:100%;justify-content:center}
+  .dock{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--ground);border-top:1px solid var(--line);transform:translateY(110%);transition:transform 220ms var(--ease)}
+  .dock.on{transform:none}
+  .dock .btn{flex:1;padding:0 12px}
+  .dock .btn.line{flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tag dl div,.tag-f,.tag .btn{animation-name:fade}
+  .btn:active{transform:none}
+  nav.top,.dock{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<nav class="top" aria-label="Menu principal"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Agence Web, accueil"><i></i>Agence Web</a>
+  <div class="links"><a href="#services">Services</a><a href="#realisation">Réalisation</a><a href="#formules">Prix</a><a href="#audit">Audit gratuit</a><a href="/mes-sites/agence/guides/">Guides</a></div>
+  <a class="btn go" href="#contact" data-need="Création d'un site">Demander ma maquette</a>
+  <button class="burger" type="button" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false"><span></span></button>
+</div></nav>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="row"><span class="logo" style="margin:0"><i></i>Agence Web</span><button class="close" type="button" aria-label="Fermer le menu">×</button></div>
+  <nav aria-label="Menu mobile"><a href="#services">Services</a><a href="#realisation">Réalisation</a><a href="#formules">Prix</a><a href="#methode">Méthode</a><a href="#audit">Audit gratuit</a><a href="#questions">Questions</a><a href="/mes-sites/agence/guides/">Guides</a></nav>
+  <a class="btn go" href="#contact" data-need="Création d'un site" style="width:100%">Demander ma maquette</a>
+</dialog>
+
+<main id="contenu">
+<header class="hero" id="top"><div class="wrap grid">
+  <div class="hl">
+    <p class="where">Sites web pour commerces et artisans, partout dans le monde</p>
+    <h1>Votre commerce mérite d'être trouvé.</h1>
+    <p class="lead">Maquette offerte avant tout paiement, puis votre site en ligne en 7 jours.</p>
+    <a class="tlink" href="#formules">Voir les prix</a>
+    <!-- [À FOURNIR : dès le premier client, remplacer par son avis : une phrase + prénom, commerce, ville et le résultat obtenu] -->
+    <p class="proof"><b>100/100</b><span>Vitesse de ce site sur mobile, mesurée par Lighthouse, l'outil de Google.</span></p>
+  </div>
+  <div class="tag field" aria-label="Nos prix">
+    <p class="tag-k">Site vitrine, dès</p>
+    <p class="tag-p big">100 €</p>
+    <dl>
+      <div><dt>Site Pro ou boutique, dès</dt><dd>300 €</dd></div>
+      <div><dt>Suivi, sans engagement</dt><dd>15 € / mois</dd></div>
+      <div><dt>Nom de domaine à votre nom</dt><dd>env. 10 € / an</dd></div>
+    </dl>
+    <p class="tag-f">TVA non applicable, article 293 B du CGI.</p>
+    <a class="btn go" href="#contact" data-need="Création d'un site">Demander ma maquette</a>
+  </div>
+</div></header>
+
+<section class="never"><div class="wrap">
+  <h2>Un site pensé pour être bien référencé.</h2>
+  <div class="col">
+    <p>Rapide, parfait sur téléphone, relié à votre fiche Google et inscrit dès sa mise en ligne&nbsp;: tout est fait pour que vos clients vous trouvent. La première place, personne ne peut la garantir honnêtement&nbsp;: on ne vous la vendra pas.</p>
+    <p>Et toujours&nbsp;: une maquette offerte avant tout paiement, un prix annoncé à l'avance, un seul interlocuteur, un site et un nom de domaine à votre nom.</p>
+    <p>Et jamais d'avis ou de chiffres inventés, de contrat long ni de jargon.</p>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Ce que vous obtenez.</h2>
+  <div class="rows">
+    <article class="srow">
+      <h3>On vous trouve, on vous appelle.</h3>
+      <p><b>Site vitrine.</b> Horaires, prix, photos, un bouton pour appeler et l'itinéraire.</p>
+      <p class="fact big">9 h – 19 h<small>vos horaires, visibles d'un coup d'œil</small></p>
+    </article>
+    <article class="srow">
+      <h3>Vendez, même fermé.</h3>
+      <p><b>Boutique en ligne.</b> Paiements, commandes, réservations ou devis reçus sur votre téléphone.</p>
+      <p class="fact">dès 300 €</p>
+    </article>
+    <article class="srow">
+      <h3>Sortir quand on cherche votre métier.</h3>
+      <p><b>Visibilité Google.</b> Votre site relié à votre fiche Google.</p>
+      <p class="fact"><span class="search">votre métier + votre ville</span></p>
+    </article>
+    <article class="srow">
+      <h3>Vous avez déjà un site&nbsp;?</h3>
+      <p><b>Refonte.</b> Audit gratuit, puis maquette de la nouvelle version.</p>
+      <p class="fact"><a class="tlink" href="#audit">Voir l'audit gratuit</a></p>
+    </article>
+  </div>
+</div></section>
+
+<section id="realisation"><div class="wrap">
+  <h2>Un vrai site, en ligne.</h2>
+  <a class="shot" href="https://firexcorn.github.io/console-launcher-site/" target="_blank" rel="noopener"><img src="img/launcher-1440.webp" alt="Page d'accueil du site Console Launcher, réalisé par Agence Web" width="1440" height="860" loading="lazy"></a>
+  <div class="col">
+    <h3>Console Launcher</h3>
+    
+    <dl class="facts">
+      <div><dt>Besoin</dt><dd>Faire comprendre et télécharger un logiciel.</dd></div>
+      <div><dt>Résultat</dt><dd>Une page claire, rapide sur téléphone, avec le bouton de téléchargement toujours visible.</dd></div>
+    </dl>
+    <a class="tlink" href="https://firexcorn.github.io/console-launcher-site/" target="_blank" rel="noopener">Visiter le site</a>
+  </div>
+</div></section>
+
+<section id="formules"><div class="wrap">
+  <h2>Des prix clairs, pour démarrer.</h2>
+  <p class="sub">La moitié au départ, le reste seulement quand le site vous plaît.</p>
+  <div class="tw"><table class="cmp">
+    <thead><tr><td></td><th scope="col">Essentiel, dès<span class="big roll"><span>100 €</span></span></th><th scope="col">Pro, dès<span class="big roll" style="--d:1"><span>300 €</span></span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pour qui</th><td>Commerçants et restaurateurs</td><td>Vendre en ligne ou un site complet</td></tr>
+      <tr><th scope="row">Paiement en ligne</th><td>Non inclus</td><td>Boutique, catalogue, paiement sécurisé (frais du moyen de paiement en plus)</td></tr>
+      <tr><th scope="row">Réservation, devis ou commande</th><td>—</td><td>Inclus</td></tr>
+      <tr><th scope="row">Pages</th><td>—</td><td>Plusieurs pages sur mesure</td></tr>
+      <tr><th scope="row">Google</th><td>Fiche Google optimisée</td><td>Référencement renforcé</td></tr>
+    </tbody>
+    <tfoot><tr><td></td><td><a class="btn line" href="#contact" data-need="Création d'un site">Choisir l'Essentiel</a></td><td><a class="btn line" href="#contact" data-need="Création d'un site">Choisir le Pro</a></td></tr></tfoot>
+  </table></div>
+  <p class="both"><b>Dans les deux&nbsp;:</b> vos services, horaires, itinéraire, bouton d'appel, formulaire, photos et avis, parfait sur téléphone.</p>
+  <div class="suivi">
+    <h3>Suivi mensuel</h3>
+    <p class="big roll" style="--d:2"><span>15 € <small>/ mois</small></span></p>
+    <p>Hébergement, sécurité, une modification par mois, fiche Google à jour, vos visites. Sans engagement. Non inclus&nbsp;: refonte complète.</p>
+    <a class="btn line" href="#contact" data-need="Suivi mensuel">En parler</a>
+  </div>
+  <p class="note">TVA non applicable, article 293 B du CGI. Nom de domaine à votre nom en supplément (environ 10 € par an).</p>
+</div></section>
+
+<section id="methode"><div class="wrap">
+  <h2>Comment ça se passe.</h2>
+  <p class="sub">Vous validez à chaque étape.</p>
+  <ol class="steps">
+    <li><span class="big">Jour 1</span><b>On échange</b><p>15 minutes, par téléphone ou en visio.</p></li>
+    <li><span class="big">48 h</span><b>Maquette offerte</b><p>Elle ne vous plaît pas&nbsp;? Vous ne payez rien.</p></li>
+    <li><span class="big">7 jours</span><b>Création</b><p>Acompte de 50 %.</p></li>
+    <li><span class="big">En ligne</span><b>Inscrit sur Google</b><p>Vous réglez le solde.</p></li>
+  </ol>
+</div></section>
+
+<section id="audit" class="surface"><div class="wrap grid">
+  <div class="a-t">
+    <h2>Vous avez déjà un site&nbsp;? Audit gratuit.</h2>
+    <p class="lead">Une note sur 100 et les 3 corrections qui vous rapporteront le plus de clients.</p>
+    <ul class="ticks"><li>Résultat sous 48 h, par mail</li><li>Gratuit, même si vous ne faites rien ensuite</li></ul>
+    <a class="btn" href="#contact" data-need="Audit gratuit de mon site">Demander mon audit</a>
+  </div>
+  <div class="report" role="img" aria-label="Exemple de rapport d'audit sur un site fictif : 38 sur 100">
+    <div class="rtop"><p class="score">38<small> / 100</small></p><p>Exemple d'audit<br>sur un site fictif</p></div>
+    <div class="crit">
+      <div><span>Vitesse</span><span class="t"><i style="--w:30%"></i></span><em>6/20</em></div>
+      <div><span>Téléphone</span><span class="t"><i style="--w:33%"></i></span><em>5/15</em></div>
+      <div><span>Google</span><span class="t"><i style="--w:48%"></i></span><em>12/25</em></div>
+      <div><span>Contact</span><span class="t"><i style="--w:33%"></i></span><em>5/15</em></div>
+    </div>
+    <ol><li>Le site met 7 secondes à s'afficher sur mobile.</li><li>Aucun bouton pour appeler.</li><li>La ville manque dans le titre pour Google.</li></ol>
+  </div>
+</div></section>
+
+<section id="questions"><div class="wrap">
+  <h2>Vos questions.</h2>
+  <div class="faq">
+    <details><summary>Je n'y connais rien en informatique, c'est un problème&nbsp;?</summary><p>Non. Vous envoyez vos infos et quelques photos, on fait le reste.</p></details>
+    <details><summary>Et si la maquette ne me plaît pas&nbsp;?</summary><p>On la reprend avec vos remarques. Si elle ne vous convient toujours pas, vous ne payez rien.</p></details>
+    <details><summary>Pourquoi des prix aussi bas&nbsp;?</summary><p>Ce sont des prix de lancement, sans les frais d'une grosse agence.</p></details>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap grid">
+  <div class="c-t">
+    <h2>Parlons de votre projet.</h2>
+    <ul>
+      <li><b>Rien à payer avant la maquette</b>Vous voyez votre site avant de décider.</li>
+      <li><b>Le site est à vous</b>Nom de domaine à votre nom, sans engagement.</li>
+      <li><b>Réponse sous 24 h</b>Par téléphone ou par mail, au choix.</li>
+    </ul>
+    <p class="mail">Ou écrivez directement&nbsp;:<a class="tlink" href="mailto:alimoez889@gmail.com">alimoez889@gmail.com</a></p>
+    <!-- [À FOURNIR : numéro de téléphone (lien tel:), si vous voulez l'afficher] -->
+  </div>
+  <form class="cform" name="contact" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="site-web-bot">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp"><label>Ne pas remplir <input name="site-web-bot" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset class="full"><legend>Votre demande</legend>
+      <div class="choices">
+        <label><input type="radio" name="demande" value="Création d'un site" checked><span>Création d'un site</span></label>
+        <label><input type="radio" name="demande" value="Refonte de mon site"><span>Refonte</span></label>
+        <label><input type="radio" name="demande" value="Audit gratuit de mon site"><span>Audit gratuit</span></label>
+        <label><input type="radio" name="demande" value="Suivi mensuel"><span>Suivi mensuel</span></label>
+        <label><input type="radio" name="demande" value="Autre"><span>Autre</span></label>
+      </div>
+    </fieldset>
+    <label for="c-nom">Votre nom*<input id="c-nom" name="nom" required autocomplete="name"></label>
+    <label for="c-tel">Téléphone*<input id="c-tel" name="telephone" type="tel" required autocomplete="tel"></label>
+    <label for="c-mail">E-mail<input id="c-mail" name="email" type="email" autocomplete="email"></label>
+    <label for="c-metier">Métier et ville<input id="c-metier" name="metier" placeholder="Boulangerie à Lyon"></label>
+    <label for="c-msg" class="full">Votre besoin (facultatif)<textarea id="c-msg" name="message" placeholder="Ce que vous attendez, ou l'adresse de votre site actuel"></textarea></label>
+    <div class="full send"><button class="btn morph" type="submit"><span class="lbl">Recevoir ma réponse sous 24 h</span></button><p class="ok" role="status"></p></div>
+    <p class="small full">Vos informations servent uniquement à vous répondre. Elles ne sont jamais revendues.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="sign" aria-hidden="true">Trouvé. Choisi. Contacté.</p>
+  <div class="cols">
+    <div>
+      <a class="logo" href="#top" aria-label="Agence Web, accueil"><i></i>Agence Web</a>
+      <p style="max-width:46ch">Sites web pour commerces et artisans, partout dans le monde.</p>
+      <a class="tlink" href="mailto:alimoez889@gmail.com">alimoez889@gmail.com</a>
+    </div>
+    <div>
+      <nav class="fnav" aria-label="Pied de page"><a href="#services">Services</a><a href="#realisation">Réalisation</a><a href="#formules">Prix</a><a href="#audit">Audit gratuit</a><a href="/mes-sites/agence/guides/">Guides</a><a href="#contact">Contact</a></nav>
+      <details><summary>Mentions légales</summary>
+        <p>Éditeur&nbsp;: Agence Web, entrepreneur individuel. Nom et prénom&nbsp;: à compléter. SIRET&nbsp;: à compléter. Adresse&nbsp;: Aulnay-sous-Bois (93600). Contact&nbsp;: <a href="mailto:alimoez889@gmail.com">alimoez889@gmail.com</a>.<br>
+        Hébergeur&nbsp;: Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.<br>
+        Données du formulaire&nbsp;: utilisées uniquement pour répondre à votre demande et supprimées sur simple demande.</p>
+      </details>
+      <p style="margin-top:16px;font-size:14px">© <span id="year">2026</span> Agence Web</p>
+    </div>
+  </div>
+</div></footer>
+<div class="dock" aria-label="Actions rapides"><a class="btn line" href="#formules">Prix</a><a class="btn go" href="#contact" data-need="Création d'un site">Demander ma maquette</a></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+$('#year').textContent=new Date().getFullYear();
+
+// header hides going down, comes back going up
+const nav=$('nav.top');let lastY=scrollY;
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('hide',y>lastY&&y>200);lastY=y},{passive:true});
+nav.addEventListener('focusin',()=>nav.classList.remove('hide'));
+
+// mobile menu: a modal <dialog> traps focus and closes on Escape by itself
+const menu=$('#menu'),burger=$('.burger');
+burger.addEventListener('click',()=>{menu.showModal();burger.setAttribute('aria-expanded','true')});
+menu.addEventListener('close',()=>burger.setAttribute('aria-expanded','false'));
+menu.addEventListener('click',e=>{if(e.target.closest('a,.close'))menu.close()});
+
+// current section shown in the menu
+const links=[...$$('nav.top .links a')];
+const spy='IntersectionObserver' in window&&new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.toggleAttribute('aria-current',a.hash==='#'+e.target.id)},{rootMargin:'-45% 0px -50% 0px'});
+if(spy)for(const a of links)if(a.hash)spy.observe($(a.hash));
+
+// phones: the bottom bar shows once the price tag button is gone, and hides again at the form
+const dock=$('.dock'),seen=new Set();
+if('IntersectionObserver' in window){
+  const od=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.add(e.target):seen.delete(e.target);dock.classList.toggle('on',!seen.size)});
+  od.observe($('.tag .btn'));od.observe($('#contact'));od.observe($('footer'));
+}
+
+// ---------- motion (only when .fx is set: motion allowed and IntersectionObserver available) ----------
+if(document.documentElement.classList.contains('fx')){
+  // split a heading into words that rise from a mask; the text stays real text for screen readers
+  const split=el=>{let d=0;const walk=n=>[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/([ \t\n]+)/).forEach(t=>{if(!t)return;if(/^[ \t\n]+$/.test(t)){f.append(t);return}
+      const w=document.createElement('span'),i=document.createElement('span');w.className='w';i.textContent=t;i.style.setProperty('--d',d++);w.append(i);f.append(w)});c.replaceWith(f)}
+    else if(c.nodeType===1)walk(c)});walk(el);el.classList.add('split')};
+  const h1=$('.hero h1');split(h1);requestAnimationFrame(()=>requestAnimationFrame(()=>h1.classList.add('in')));
+  $$('section h2,.sign').forEach(split);
+  $$('.srow').forEach((r,i)=>r.style.setProperty('--i',i));
+  $$('.crit .t i').forEach((b,i)=>b.style.setProperty('--i',i));
+
+  // once an element is in view: add .in, and run its extra step if it has one
+  const extra=new Map();
+  const once=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');extra.get(e.target)?.();once.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'});
+  $$('section h2,.sign,.srow,.roll,.steps,.report').forEach(el=>once.observe(el));
+
+  // method: each step lights up when the line reaches it
+  const steps=$('.steps');
+  extra.set(steps,()=>[...steps.children].forEach((li,i)=>setTimeout(()=>li.classList.add('hit'),120+i*430)));
+
+  // audit example: the score counts up to the number already printed (38)
+  const score=$('.score'),num=score.firstChild,target=parseInt(num.textContent,10);
+  extra.set($('.report'),()=>{const t0=performance.now(),dur=1100;
+    const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);num.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(tick)};
+    num.textContent='0';requestAnimationFrame(tick)});
+
+  // the real site straightens as it scrolls into view (desktop only)
+  const shot=$('.shot'),wide=matchMedia('(min-width:861px)');
+  let ticking=false;
+  const tilt=()=>{ticking=false;
+    if(!wide.matches){shot.style.transform='';return}
+    const r=shot.getBoundingClientRect(),vh=innerHeight;
+    const k=Math.min(1,Math.max(0,(vh-r.top)/(vh*.75)));   // 0 when it enters, 1 once well inside
+    shot.style.transform=`perspective(1600px) rotateX(${(1-k)*12}deg) scale(${.94+.06*k})`};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(tilt)}},{passive:true});
+  addEventListener('resize',tilt);tilt();
+}
+
+// any button with data-need pre-selects the request type
+document.addEventListener('click',e=>{const a=e.target.closest('[data-need]');if(!a)return;
+  const r=$(`input[name=demande][value="${a.dataset.need}"]`);if(r)r.checked=true});
+
+// form: sent to Netlify in the background, the button morphs into a loader then a check
+// shortcut: any http host that is not a Claude preview or localhost counts as live; adjust if hosted elsewhere than Netlify
+const live=location.protocol.startsWith('http')&&!/claude|anthropic|usercontent|localhost|127\.0\.0\.1/i.test(location.hostname);
+const form=$('form.cform'),btn=form.querySelector('.morph'),lbl=btn.querySelector('.lbl'),ok=form.querySelector('.ok');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  btn.style.width=btn.offsetWidth+'px';btn.offsetWidth;btn.style.width='52px';btn.dataset.state='sending';btn.disabled=true;
+  let sent=!live;
+  if(live){try{sent=(await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form))})).ok}catch{}}
+  else await new Promise(r=>setTimeout(r,900));
+  if(!sent){btn.dataset.state='';btn.style.width='';btn.disabled=false;return form.submit()} // network failed: fall back to the normal post and the thank-you page
+  lbl.textContent='Demande envoyée ✓';btn.dataset.state='done';btn.style.width='';
+  ok.textContent=live?'Merci, on vous répond sous 24 h.':'Aperçu : rien n\'a été envoyé. Le formulaire marchera une fois le site en ligne.';
+});
+}
+</script>
+</body>
+</html>

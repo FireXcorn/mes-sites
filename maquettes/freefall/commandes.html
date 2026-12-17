@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commandes de Freefall (maquette)</title>
+<meta name="description" content="Les ordres instantanés et la grammaire des commandes de Freefall.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Commandes de Freefall (maquette)">
+<meta property="og:description" content="Les ordres instantanés et la grammaire des commandes de Freefall.">
+<meta property="og:url" content="https://firexcorn.github.io/freefall-maquette/commandes.html">
+<meta property="og:image" content="https://firexcorn.github.io/freefall-maquette/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-64.png">
+<link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="0 0 40 40"><path d="M3 3 26.5 9.6A14 14 0 1 1 9.6 26.5Z" fill="#1A0B05"/><ellipse cx="17" cy="17" rx="6" ry="3.6" transform="rotate(-45 17 17)" fill="#fff" opacity=".25"/></symbol></svg>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html" aria-label="Freefall, accueil"><svg aria-hidden="true"><use href="#g"/></svg>Freefall</a>
+    <nav aria-label="Navigation principale"><a href="commandes.html" aria-current="page">Commandes</a><a href="installer.html">Installer</a><a href="https://github.com/walidboulanouar/freefall">Code source</a></nav>
+    <a class="btn" href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg">Télécharger pour Mac</a>
+  </header>
+</div>
+<main id="contenu">
+  <div class="wrap ph">
+    <h1 class="disp">Ce qu'il sait faire</h1>
+    <p>Le modèle écrit une commande par ligne, et chaque ligne s'exécute dès qu'elle est complète. Les ordres les plus courants ne passent même pas par un modèle.</p>
+  </div>
+  <section class="wrap sec " aria-labelledby="t-inst">
+    <h2 id="t-inst" class="disp">Les ordres instantanés</h2>
+    <div class="body">
+      <p>À dire ou à taper tels quels, en anglais. Ils passent par la même barrière de sécurité et le même mode que le reste.</p>
+      <div class="tbl"><table>
+        <thead><tr><th scope="col">Vous dites</th><th scope="col">Ce qui s'exécute</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">scroll up / down [N], scroll down a bit</th><td><code>scroll</code> au pointeur, ou au centre de l'écran</td></tr>
+          <tr><th scope="row">next tab, previous tab</th><td><code>press control+tab</code>, <code>press control+shift+tab</code></td></tr>
+          <tr><th scope="row">zoom in, zoom out</th><td><code>press cmd+=</code>, <code>press cmd+-</code></td></tr>
+          <tr><th scope="row">press cmd+t, press return</th><td><code>press …</code></td></tr>
+          <tr><th scope="row">click, double click, right click</th><td>au pointeur, quand vous relâchez le raccourci</td></tr>
+          <tr><th scope="row">type hello</th><td><code>type "…"</code></td></tr>
+          <tr><th scope="row">open Safari, open the Downloads folder</th><td><code>open "…"</code>. Background ouvre sans prendre le focus, Drive met l'app devant, Dry-run vérifie seulement le nom.</td></tr>
+          <tr><th scope="row">open example.com</th><td>ouvre le site dans le navigateur par défaut</td></tr>
+          <tr><th scope="row">again, a little more</th><td>refait le dernier défilement, ou la moitié, dans les 15 secondes</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+  <section class="wrap sec " aria-labelledby="t-gram">
+    <h2 id="t-gram" class="disp">La grammaire du planificateur</h2>
+    <div class="body">
+      <p>Les coordonnées sont des pixels de la capture, convertis en points d'écran. Quand l'app cible est connue, le modèle peut viser un élément par son numéro (<code>#N</code>) au lieu de deviner des pixels.</p>
+<pre>move X Y            click X Y [left|right|middle] [xN]
+double X Y          drag X1 Y1 X2 Y2
+scroll X Y DX DY    type "text"
+press KEY[+KEY]     hold KEY | release KEY
+wait MS             inspect X Y W H
+say "réponse"       done "résumé"
+press #N            type #N "text"      focus #N
+open "Safari"       open "https://example.com"
+point X Y ["label"] circle X Y R
+arrow X1 Y1 X2 Y2   highlight X Y W H   clear</pre>
+      <a class="more" href="https://github.com/walidboulanouar/freefall#command-grammar">La grammaire complète sur GitHub</a>
+    </div>
+  </section>
+  <section class="night" aria-labelledby="t-etats">
+  <section class="wrap sec full" aria-labelledby="t-etats">
+    <h2 id="t-etats" class="disp">Une goutte montre où il en est</h2>
+    <div class="body">
+      <img src="img/freefall-app-states-dark.webp" width="1600" height="294" loading="lazy" alt="Les sept états du compagnon : au repos il suit le curseur, à l'écoute, réflexion, au travail avec une traînée, en pause en ambre, erreur, terminé.">
+      <p>Au repos, elle suit votre curseur. Elle écoute, réfléchit, vole vers sa cible en laissant une traînée, passe à l'ambre en pause, tremble une fois en cas d'erreur, puis se pose quand c'est vérifié.</p>
+    </div>
+  </section>
+  </section>
+</main>
+<div class="wrap"><footer><p>Maquette non officielle, faite à partir du dépôt public. Site officiel&nbsp;: <a href="https://freefall.run">freefall.run</a></p><nav aria-label="Pied de page"><a href="commandes.html" aria-current="page">Commandes</a><a href="installer.html">Installer</a><a href="https://github.com/walidboulanouar/freefall/releases">Versions</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></nav></footer></div>
+<script src="main.js?v=4"></script>
+</body>
+</html>
