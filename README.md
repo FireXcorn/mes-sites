@@ -1,6 +1,5 @@
 # Mes sites
 
-Tous mes sites, sur une seule page : **https://firexcorn.github.io/mes-sites/**
 
 ## Agence Web
 [![Agence Web](captures/agence.png)](https://firexcorn.github.io/mes-sites/agence/)
