@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console Launcher : toutes tes consoles dans un seul hub</title>
+<link rel="canonical" href="https://firexcorn.github.io/mes-sites/launcher/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Console Launcher">
+<meta property="og:title" content="Console Launcher : toutes tes consoles dans un seul hub">
+<meta property="og:description" content="Console Launcher : un hub qui réunit tes consoles recréées. Gratuit, pour Windows et Linux.">
+<meta property="og:url" content="https://firexcorn.github.io/mes-sites/launcher/">
+<meta property="og:image" content="https://firexcorn.github.io/mes-sites/launcher/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Console Launcher : un hub qui réunit tes consoles recréées. Gratuit, pour Windows et Linux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  :root { --grey: #8a8a8f; --panel: #e8e8e6; }
+  html { background: var(--ink); color: #fff; font-family: "Inter Tight", system-ui, sans-serif; font-size: 17px; line-height: 1.45;
+         letter-spacing: -.01em; scroll-behavior: smooth; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+
+  /* En-tête : logo, petits liens sur deux lignes, bouton à droite */
+  header { position: fixed; inset: 0 0 auto; z-index: 10; display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; gap: clamp(24px, 7vw, 120px);
+           padding: 18px clamp(20px, 3vw, 40px); font-size: 12px; line-height: 1.3; font-weight: 500; transition: background .3s; }
+  header.solid { background: rgba(0,0,0,.75); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  header .logo { font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
+  header nav a { display: block; color: #fff; }
+  header nav a + a { color: var(--grey); }
+  header nav a:hover { color: #fff; }
+  header .get { justify-self: end; display: inline-flex; align-items: center; gap: 10px; border: 1px solid #fff; border-radius: 99px; padding: 7px 16px; font: inherit; font-size: 12px; font-weight: 600; background: none; color: #fff; cursor: pointer; }
+  header .get:hover { background: #fff; color: var(--ink); }
+  header .get i { display: grid; gap: 3px; width: 14px; }
+  header .get i::before, header .get i::after { content: ""; height: 1.5px; background: currentColor; border-radius: 2px; }
+
+  /* Guide : documentation en plein écran */
+  #guide { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ink); color: #fff; overflow: hidden; }
+  #guide[open] { display: grid; grid-template-columns: 280px 1fr; animation: gin .5s cubic-bezier(.2,.7,.2,1); }
+  #guide::backdrop { background: rgba(0,0,0,.6); }
+  @keyframes gin { from { opacity: 0; transform: translateY(24px); } }
+  .g-side { border-right: 1px solid #1f1f1f; padding: 28px 28px 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  .g-side .g-title { font-size: 28px; font-weight: 700; letter-spacing: -.04em; margin-bottom: 22px; }
+  .g-side a { color: var(--grey); font-size: 15px; padding: 6px 0; transition: color .2s, transform .2s; }
+  .g-side a:hover, .g-side a.on { color: #fff; transform: translateX(4px); }
+  .g-main { overflow-y: auto; padding: 28px clamp(20px, 5vw, 80px) 120px; scroll-behavior: smooth; }
+  .g-close { position: sticky; top: 0; float: right; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #fff; background: var(--ink); color: #fff; font-size: 18px; cursor: pointer; z-index: 2; }
+  .g-close:hover { background: #fff; color: var(--ink); }
+  .g-main article { max-width: 760px; padding: 50px 0 40px; border-bottom: 1px solid #1f1f1f; scroll-margin-top: 10px; }
+  .g-main h3 { font-size: clamp(26px, 3vw, 38px); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; margin-bottom: 16px; }
+  .g-main h4 { font-size: 17px; font-weight: 600; margin: 24px 0 8px; }
+  .g-main p, .g-main li { color: #b5b5ba; }
+  .g-main p + p, .g-main ol + p, .g-main ul + p, .g-main table + p { margin-top: 14px; }
+  .g-main b { color: #fff; font-weight: 600; }
+  .g-main ol, .g-main ul { padding-left: 20px; display: grid; gap: 6px; margin-top: 8px; }
+  .g-main table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+  .g-main th, .g-main td { text-align: left; padding: 11px 12px 11px 0; border-bottom: 1px solid #1f1f1f; vertical-align: top; }
+  .g-main th { color: var(--grey); font-weight: 500; font-size: 13px; }
+  .g-main td:first-child { color: #fff; white-space: nowrap; }
+  .g-main td { color: #b5b5ba; }
+  kbd { font: 600 12px/1 "Inter Tight", sans-serif; border: 1px solid #3a3a3d; border-bottom-width: 2px; border-radius: 6px; padding: 3px 7px; color: #fff; background: #111; }
+  body.locked { overflow: hidden; }
+  /* Héros */
+  .hero { min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 110px 20px 40px; position: relative; overflow: hidden;
+          background: radial-gradient(ellipse 70% 45% at 50% 62%, #2a2a2c, var(--ink) 70%); }
+  .hero h1 { font-size: clamp(52px, 9vw, 128px); font-weight: 700; letter-spacing: -.05em; line-height: .92; position: relative; z-index: 2; }
+  .hero .hub { width: min(1040px, 92vw); margin-top: 56px; border-radius: 14px; position: relative; z-index: 1;
+               box-shadow: 0 60px 120px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06); transform: perspective(1600px) rotateX(18deg); transform-origin: 50% 0; }
+  .hero .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, var(--ink)); z-index: 3; pointer-events: none; }
+
+  /* Bloc texte centré façon fiche produit : gris, passages importants en blanc */
+  .intro { max-width: 640px; margin: 0 auto; padding: 120px 20px; text-align: center; }
+  .intro h2, .block h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 18px; }
+  .intro p, .block p { color: var(--grey); font-size: clamp(17px, 1.6vw, 20px); }
+  .intro b, .block b { color: #fff; font-weight: 600; }
+  sup { font-size: .55em; }
+
+  /* Panneau gris « studio » qui porte les captures */
+  .panel { background: var(--panel); border-radius: 22px; margin: 0 clamp(12px, 2vw, 24px); padding: clamp(24px, 6vw, 90px) clamp(16px, 6vw, 90px) clamp(20px, 4vw, 50px); color: #111; overflow: hidden; }
+
+  /* Carrousel des menus */
+  .slides { position: relative; aspect-ratio: 16 / 9; max-width: 1100px; margin: 0 auto; }
+  .slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; box-shadow: 0 40px 80px rgba(0,0,0,.35);
+                opacity: 0; transform: translateX(40px) scale(.97); transition: opacity .7s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .slides img.on { opacity: 1; transform: none; }
+  .slides img.gone { transform: translateX(-40px) scale(.97); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1100px; margin: 34px auto 0; }
+  .who { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; min-width: 0; }
+  .who img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
+  .dots { display: flex; gap: 8px; }
+  .dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: #bdbdbb; cursor: pointer; transition: background .2s, width .3s; }
+  .dots button.on { background: #111; width: 26px; border-radius: 4px; }
+  .arrows { display: flex; gap: 8px; }
+  .arrows button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #111; background: none; font-size: 16px; cursor: pointer; color: #111; }
+  .arrows button:hover { background: #111; color: #fff; }
+
+  /* Vidéo dans la capture du hub : se lance quand on descend */
+  .hero .hub { margin-left: auto; margin-right: auto; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
+  .hero .hub img, .hero .hub video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+  .hero .hub video { opacity: 0; transition: opacity .7s ease; }
+  .hero .hub.live video { opacity: 1; }
+  .sound { position: absolute; right: 16px; bottom: 16px; border: 1px solid rgba(255,255,255,.6); border-radius: 99px; padding: 8px 16px; font: 600 12px "Inter Tight", sans-serif;
+           color: #fff; background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .4s, background .2s, color .2s; }
+  .sound:hover { background: #fff; color: var(--ink); }
+  .hub.live .sound { opacity: 1; pointer-events: auto; z-index: 1; }
+
+  /* Deux colonnes : texte + capture du shop */
+  .block { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(30px, 5vw, 80px); align-items: center; max-width: 1240px; margin: 0 auto; padding: 140px 20px; }
+  .block ol { list-style: none; padding: 0; margin-top: 30px; counter-reset: s; border-top: 1px solid #2a2a2a; }
+  .block li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-bottom: 1px solid #2a2a2a; color: #d0d0d0; }
+  .block li::before { content: "0" counter(s); color: var(--grey); font-size: 13px; padding-top: 3px; }
+  .block .panel { margin: 0; padding: clamp(18px, 3vw, 40px); }
+  .block .panel img { border-radius: 8px; box-shadow: 0 30px 60px rgba(0,0,0,.3); }
+
+  /* Fiche technique */
+  .specs { max-width: 1100px; margin: 0 auto; padding: 40px 20px 140px; }
+  .specs h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -.03em; margin-bottom: 30px; text-align: center; }
+  .specs dl { display: grid; grid-template-columns: 220px 1fr; border-top: 1px solid #2a2a2a; }
+  .specs dt, .specs dd { padding: 18px 0; border-bottom: 1px solid #2a2a2a; }
+  .specs dt { color: var(--grey); }
+  .specs dd { color: #e6e6e6; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .85em; background: #1c1c1e; padding: 2px 6px; border-radius: 5px; letter-spacing: 0; }
+
+  /* Téléchargement */
+  .get-it { text-align: center; padding: 140px 20px; background: radial-gradient(ellipse 60% 60% at 50% 100%, #1f1f21, var(--ink) 70%); }
+  .get-it h2 { font-size: clamp(44px, 7vw, 96px); font-weight: 700; letter-spacing: -.05em; line-height: .95; }
+  .get-it p { color: var(--grey); margin-top: 16px; }
+  .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
+  .btn { display: inline-flex; flex-direction: column; align-items: center; border-radius: 99px; padding: 14px 30px; font-weight: 600; border: 1px solid #fff; transition: transform .2s, background .2s, color .2s; }
+  .btn small { font-weight: 400; font-size: 12px; opacity: .8; }
+  .btn.w { background: #fff; color: var(--ink); }
+  .btn.gh span { display: inline-flex; align-items: center; gap: 8px; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:not(.w):hover { background: #fff; color: var(--ink); }
+
+  footer { border-top: 1px solid #1f1f1f; padding: 28px clamp(20px, 3vw, 40px) 40px; color: #9a9aa0; font-size: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  /* Apparition au défilement */
+  .rise { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .rise.in { opacity: 1; transform: none; }
+
+  /* --- Animations --- */
+  /* Titre : chaque ligne sort d'un masque au chargement, puis le bouton et le hub arrivent */
+  .ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+  .ln > span { display: inline-block; transform: translateY(105%); animation: lineup 1.1s cubic-bezier(.2,.8,.2,1) forwards; }
+  .ln + .ln > span { animation-delay: .12s; }
+  @keyframes lineup { to { transform: none; } }
+  .hero .btns, .hero .hub { opacity: 0; animation: fadeup 1s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero .btns { animation-delay: .45s; }
+  .hero .hub { animation-delay: .65s; animation-name: fadein; }
+  @keyframes fadeup { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @keyframes fadein { to { opacity: 1; } }
+
+  /* Texte de présentation : les mots s'allument au fil du défilement */
+  .intro .w { opacity: .18; transition: opacity .25s; }
+  .intro .w.lit { opacity: 1; }
+
+  /* Bouton blanc : reflet qui passe */
+  .btn.w { position: relative; overflow: hidden; }
+  .btn.w::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.9) 50%, transparent 65%);
+                  transform: translateX(-120%); animation: sheen 3.5s ease-in-out 1.5s infinite; mix-blend-mode: overlay; }
+  .btn.w { background: linear-gradient(#fff, #e9e9e9); }
+  @keyframes sheen { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+  /* Panneaux gris : halo de lumière qui suit la souris */
+  .panel { position: relative; }
+  .panel::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+                   background: radial-gradient(500px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.75), transparent 60%); }
+  .panel:hover::before { opacity: 1; }
+  .panel > * { position: relative; }
+
+  /* Carrousel : arrivée de côté + lent zoom, point actif qui se remplit pendant 5 s */
+  .slides img.on { animation: kb 6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes kb { from { transform: translateX(40px) scale(1.05); } 20% { transform: translateX(0) scale(1.035); } to { transform: scale(1); } }
+  .dots button { position: relative; overflow: hidden; }
+  .dots button.on { background: #bdbdbb; }
+  .dots button.on::after { content: ""; position: absolute; inset: 0; background: #111; transform-origin: left; animation: tick 5s linear forwards; }
+  #consoles:hover .dots button.on::after, .paused .dots button.on::after { animation-play-state: paused; }
+  @keyframes tick { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .who.swap { animation: fadeup .5s cubic-bezier(.2,.7,.2,1); }
+
+  /* Étapes du shop et lignes de la fiche : arrivée en cascade */
+  .rise li, .specs dt, .specs dd { opacity: 0; transform: translateX(-16px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms + .2s); }
+  .rise.in li, .specs.in dt, .specs.in dd { opacity: 1; transform: none; }
+
+  /* Gros titre final qui grandit en arrivant */
+  .get-it h2 { transform: scale(calc(.82 + var(--g, 1) * .18)); opacity: calc(.3 + var(--g, 1) * .7); }
+
+  @media (max-width: 800px) {
+    #guide[open] { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .g-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid #1f1f1f; padding: 14px 20px; gap: 16px; white-space: nowrap; }
+    .g-side .g-title { display: none; }
+    .g-main td:first-child { white-space: normal; }
+    header { grid-template-columns: 1fr auto; }
+    header nav { display: none; }
+    .block { grid-template-columns: 1fr; padding: 90px 20px; }
+    .specs dl { grid-template-columns: 1fr; }
+    .specs dt { border-bottom: 0; padding-bottom: 2px; }
+    .specs dd { padding-top: 0; }
+    .bar { flex-wrap: wrap; justify-content: center; }
+    .who { width: 100%; justify-content: center; }
+    .intro { padding: 80px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rise, .slides img, .rise li, .specs dt, .specs dd, .hero .btns, .hero .hub { transition: none; opacity: 1; transform: none; animation: none; }
+    .ln > span, .slides img.on, .btn.w::after, .dots button.on::after, .who.swap { animation: none; transform: none; }
+    .intro .w { opacity: 1; }
+    .get-it h2 { transform: none; opacity: 1; }
+    .slides img:not(.on) { opacity: 0; }
+    .hero .hub { transform: none; }
+    .hero .hub video { opacity: 1; }
+  }
+  footer a { text-decoration: underline; text-underline-offset: 3px; }
+  footer a:hover { color: #fff; }
+
+  /* --- Améliorations V1.1 --- */
+  /* Presque-noir au lieu du noir pur */
+  html, #guide, .g-close { background: var(--ink); }
+  :root { --ink: #0a0a0b; }
+  .hero { min-height: 100dvh; background: radial-gradient(ellipse 70% 45% at 50% 62%, #2a2a2c, var(--ink) 70%); }
+  .hero .floor { background: linear-gradient(transparent, var(--ink)); }
+  .get-it { background: radial-gradient(ellipse 60% 60% at 50% 100%, #1f1f21, var(--ink) 70%); }
+  .g-close:hover, header .get:hover { color: var(--ink); }
+  .btn.w, .btn:not(.w):hover { color: var(--ink); }
+  /* Le reflet du bouton passe deux fois, puis s'arrête */
+  .btn.w::after { animation-iteration-count: 2; }
+
+  /* En-tête mobile : les liens restent accessibles sur une ligne */
+  .m-nav { display: none; }
+
+  /* Fiche : les logos des consoles sautent un par un */
+  .specs .logos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .specs .logos img { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; background: #161618; padding: 4px;
+                      opacity: 0; transform: translateY(10px) scale(.6); transition: opacity .4s, transform .6s linear(0, .3 10%, .75 24%, 1.08 42%, 1.03 58%, 1 75%, 1); transition-delay: calc(var(--i) * 55ms + .4s); }
+  .specs.in .logos img { opacity: 1; transform: none; }
+  .specs dl > dt, .specs dl > dd { position: relative; }
+  .specs dd::after { content: ""; position: absolute; left: -220px; right: 0; bottom: -1px; height: 1px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .specs dd:hover::after { transform: scaleX(1); }
+
+  /* FAQ */
+  .faq { max-width: 800px; margin: 0 auto; padding: 0 20px 140px; }
+  .faq h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -.03em; margin-bottom: 30px; text-align: center; }
+  .faq details { border-top: 1px solid #2a2a2a; }
+  .faq details:last-child { border-bottom: 1px solid #2a2a2a; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: 19px; font-weight: 500; transition: color .2s; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: #fff; }
+  .faq summary i { flex: none; width: 28px; height: 28px; border: 1px solid #3a3a3d; border-radius: 50%; position: relative; transition: transform .4s cubic-bezier(.2,.7,.2,1), background .2s; }
+  .faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; margin: -.75px 0 0 -5px; background: #fff; transition: transform .3s; }
+  .faq summary i::after { transform: rotate(90deg); }
+  .faq details[open] summary i { transform: rotate(180deg); background: #fff; }
+  .faq details[open] summary i::before { background: var(--ink); }
+  .faq details[open] summary i::after { transform: rotate(0); background: var(--ink); }
+  .faq details p { color: var(--grey); padding: 0 48px 24px 0; animation: fadeup .5s cubic-bezier(.2,.7,.2,1); }
+  .faq details b { color: #fff; font-weight: 600; }
+
+  /* Bande des logos qui défile au-dessus de « Prêt à jouer » */
+  .belt { overflow: hidden; margin-bottom: 56px; -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+  .belt-track { display: flex; gap: 48px; width: max-content; animation: belt 40s linear infinite; }
+  .belt:hover .belt-track { animation-play-state: paused; }
+  .belt-track span { display: flex; align-items: center; gap: 10px; color: var(--grey); font-weight: 600; white-space: nowrap; transition: color .2s; }
+  .belt-track span:hover { color: #fff; }
+  .belt-track img { width: 30px; height: 30px; object-fit: contain; border-radius: 7px; }
+  @keyframes belt { to { transform: translateX(-50%); } }
+
+  /* Capture du shop : s'incline vers la souris */
+  .block .panel img { transition: transform .6s cubic-bezier(.2,.7,.2,1); transform: perspective(1200px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); }
+
+  footer { font-size: 13px; color: #a5a5ab; }
+  footer span:first-child a + a { margin-left: 16px; }
+
+  @media (max-width: 800px) {
+    header { grid-template-columns: 1fr auto; row-gap: 10px; }
+    .m-nav { display: flex; grid-column: 1 / -1; gap: 20px; overflow-x: auto; font-size: 14px; color: var(--grey); white-space: nowrap; scrollbar-width: none; }
+    .m-nav a:hover { color: #fff; }
+    .hero { padding-top: 130px; min-height: auto; }
+    .hero .hub { width: 100%; border-radius: 10px; }
+    .panel { margin: 0 8px; padding: 14px 12px 18px; border-radius: 18px; }
+    .slides img { border-radius: 8px; }
+    .bar { margin-top: 18px; }
+    .faq summary { font-size: 17px; }
+    .faq details p { padding-right: 0; }
+    footer { flex-direction: column; }
+    .specs dd::after { left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .specs .logos img { opacity: 1; transform: none; transition: none; }
+    .belt-track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+    .belt-track span[aria-hidden] { display: none; }
+    .belt { -webkit-mask: none; mask: none; }
+    .block .panel img { transform: none; }
+    .faq details p { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <a class="logo" href="#">Console Launcher</a>
+  <nav aria-label="Sections"><a href="#consoles">Consoles</a><a href="#shop">Shop</a></nav>
+  <nav aria-label="Infos"><a href="#specs">Fiche technique</a><a href="#telecharger">Installer</a></nav>
+  <nav aria-label="Version"><a href="#telecharger">Version 1</a><a href="#specs">Gratuit</a></nav>
+  <button class="get" id="openGuide" aria-haspopup="dialog" aria-controls="guide"><i></i>Guide</button>
+  <nav class="m-nav" aria-label="Sections"><a href="#consoles">Consoles</a><a href="#shop">Shop</a><a href="#specs">Fiche technique</a><a href="#faq">FAQ</a><a href="#telecharger">Installer</a></nav>
+</header>
+
+<section class="hero">
+  <div>
+      <h1><span class="ln"><span>Toutes tes</span></span><span class="ln"><span>consoles.</span></span></h1>
+      <div class="btns" style="margin-top:28px"><a class="btn w" href="#telecharger">Télécharger<small>gratuit, Windows et Linux</small></a><a class="btn gh" href="https://github.com/FireXcorn/console-launcher" target="_blank" rel="noopener"><span><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</span><small>ouvrir le projet</small></a></div>
+    <div class="hub">
+      <img src="hub.jpg?v=2" alt="Le hub de Console Launcher, avec la rangée des consoles en bas">
+      <video id="film" src="video.mp4" muted loop playsinline preload="none" aria-label="Vidéo de présentation de Console Launcher"></video>
+      <button class="sound" id="sound" aria-pressed="false">Activer le son</button>
+    </div>
+  </div>
+  <div class="floor"></div>
+</section>
+
+<div class="intro rise">
+  <h2>Un seul hub. Onze menus recréés.</h2>
+  <p>Console Launcher réunit tes consoles dans une seule application. <b>Choisis une console, et tu arrives dans son vrai menu</b>, recréé avec ses sons, ses fonds et sa boutique. <b>Gratuit, pour Windows et Linux.</b></p>
+</div>
+
+<div class="panel rise" id="consoles">
+  <div class="slides" id="slides"></div>
+  <div class="bar">
+    <div class="who" id="who" aria-live="polite"></div>
+    <div class="dots" id="dots" role="tablist" aria-label="Consoles"></div>
+    <div class="arrows"><button id="prev" aria-label="Console précédente">←</button><button id="next" aria-label="Console suivante">→</button></div>
+  </div>
+</div>
+
+<div class="block" id="shop">
+  <div class="rise">
+    <h2>Installe tes jeux depuis le shop.</h2>
+    <p>Chaque console a sa boutique. <b>Tu fournis seulement ta copie du jeu</b> : le shop ne télécharge jamais le jeu original.</p>
+    <ol>
+      <li>Ouvre la boutique de la console.</li>
+      <li>Choisis un jeu, clique sur Installer : le shop récupère l'outil ou l'émulateur.</li>
+      <li>Donne ton fichier de jeu (ROM ou ISO).</li>
+      <li>Le jeu apparaît sur l'accueil dès qu'il est prêt.</li>
+    </ol>
+  </div>
+  <div class="panel rise"><img src="shop.jpg" alt="Nintendo eShop de la Switch 2 dans Console Launcher" loading="lazy"></div>
+</div>
+
+<div class="specs rise" id="specs">
+  <h2>Fiche technique</h2>
+  <dl>
+    <dt>Consoles</dt><dd>Nintendo Switch 2, PlayStation 5, PlayStation 4, Xbox Series X, Xbox 360, Nintendo 3DS, Wii, GameCube, Dreamcast, PSP, Super Nintendo.<span class="logos" id="specLogos"></span></dd>
+    <dt>Systèmes</dt><dd>Windows. Linux (Ubuntu), sans la Xbox Series X.</dd>
+    <dt>Taille</dt><dd>Windows : 1,6 Go (.zip). Linux : 1,3 Go (.tar.gz).</dd>
+    <dt>Émulateurs</dt><dd>Fournis avec le launcher ou récupérés par le shop : rien à installer toi-même.</dd>
+    <dt>Jeux</dt><dd>Aucun jeu inclus : tu fournis tes propres copies.</dd>
+    <dt>Linux</dt><dd>Nécessite <code>libfuse2t64</code> : <code>sudo apt install libfuse2t64</code></dd>
+    <dt>Prix</dt><dd>Gratuit.</dd>
+  </dl>
+</div>
+
+<section class="faq rise" id="faq">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Des jeux sont-ils fournis ?<i></i></summary><p><b>Non.</b> Console Launcher est un menu : il lance ce que tu possèdes, avec ton propre fichier de jeu. Il ne contient, ne télécharge et ne distribue aucun jeu, ni clé, firmware ou BIOS de console.</p></details>
+  <details><summary>Sur quels systèmes il marche ?<i></i></summary><p><b>Windows et Linux (Ubuntu).</b> Sous Linux, toutes les consoles sont là sauf la Xbox Series X, et il faut installer <code>libfuse2t64</code>.</p></details>
+  <details><summary>Je peux jouer à la manette ?<i></i></summary><p><b>Oui.</b> La croix pour choisir, A pour lancer, B pour revenir. Si elle ne répond pas, appuie sur un bouton pour la réveiller.</p></details>
+  <details><summary>Où trouver de l'aide ?<i></i></summary><p>Dans <a href="#guide" class="openG"><b>le guide</b></a> (installation, formats, dépannage), dans le fichier <code>LISEZ-MOI.txt</code> de chaque archive, ou en ouvrant un ticket sur <a href="https://github.com/FireXcorn/console-launcher" target="_blank" rel="noopener"><b>GitHub</b></a>.</p></details>
+</section>
+
+<section class="get-it" id="telecharger">
+  <div class="belt" aria-hidden="true"><div class="belt-track" id="belt"></div></div>
+  <h2 class="rise">Prêt à jouer.</h2>
+  <p class="rise">Extrais tout le dossier, puis lance <code>Console Launcher.exe</code> ou <code>Console Launcher.AppImage</code>.</p>
+  <div class="btns rise">
+    <a class="btn w" href="https://github.com/FireXcorn/console-launcher-site/releases/latest/download/Console.Launcher.v1.zip">Télécharger pour Windows<small>.zip, 1,6 Go</small></a>
+    <a class="btn" href="https://github.com/FireXcorn/console-launcher-site/releases/latest/download/Console.Launcher.v1.Linux.tar.gz">Télécharger pour Linux<small>.tar.gz, 1,3 Go</small></a>
+  </div>
+</section>
+
+<footer>
+  <span><a href="confidentialite.html">Confidentialité</a><a href="cgu.html">Conditions d'utilisation</a></span>
+  <span>Console Launcher v1. Instructions complètes dans le fichier LISEZ-MOI.txt de chaque archive.</span>
+  <span>Projet de fan, non affilié à Nintendo, Sony, Microsoft ou Sega. Noms et logos des consoles : propriété de leurs détenteurs.</span>
+</footer>
+
+<dialog id="guide" aria-label="Guide de Console Launcher">
+  <nav class="g-side" aria-label="Sommaire du guide">
+    <p class="g-title">Guide</p>
+    <a href="#g-installer">Installer</a>
+    <a href="#g-hub">Utiliser le hub</a>
+    <a href="#g-jeux">Ajouter tes jeux</a>
+    <a href="#g-shop">Le shop</a>
+    <a href="#g-formats">Formats par console</a>
+    <a href="#g-emu">Émulateurs et BIOS</a>
+    <a href="#g-inclus">Ce qui est inclus</a>
+    <a href="#g-aide">Dépannage</a>
+  </nav>
+  <div class="g-main">
+    <button class="g-close" id="closeGuide" aria-label="Fermer le guide">✕</button>
+
+    <article id="g-installer">
+      <h3>Installer</h3>
+      <h4>Windows</h4>
+      <ol>
+        <li>Télécharge <code>Console.Launcher.v1.zip</code> (1,6 Go).</li>
+        <li>Extrais tout le dossier : clic droit sur l'archive, puis <b>Extraire tout</b>. Ne lance rien depuis l'intérieur du .zip.</li>
+        <li>Lance <code>Console Launcher.exe</code>. Rien d'autre à installer.</li>
+      </ol>
+      <h4>Linux (Ubuntu)</h4>
+      <ol>
+        <li>Installe <code>libfuse2t64</code> : <code>sudo apt install libfuse2t64</code></li>
+        <li>Extrais <code>Console.Launcher.v1.Linux.tar.gz</code>.</li>
+        <li>Lance <code>Console Launcher.AppImage</code>. La Xbox Series X n'est pas disponible sous Linux.</li>
+      </ol>
+      <p>Les instructions complètes sont aussi dans le fichier <code>LISEZ-MOI.txt</code> de chaque archive.</p>
+    </article>
+
+    <article id="g-hub">
+      <h3>Utiliser le hub</h3>
+      <p>Toutes tes consoles sont réunies sur un seul écran. <b>Tu en choisis une, elle s'ouvre en plein écran avec son vrai menu.</b> Au premier lancement, un petit guide en trois étapes te montre l'essentiel.</p>
+      <table>
+        <tr><th>Touches</th><th>Action</th></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd>, croix, souris</td><td>Choisir une console</td></tr>
+        <tr><td><kbd>Entrée</kbd>, <kbd>A</kbd>, clic</td><td>La lancer</td></tr>
+        <tr><td><kbd>Échap</kbd>, <kbd>B</kbd></td><td>Revenir en arrière. Dans une console, Échap à son menu principal te ramène au hub.</td></tr>
+        <tr><td><kbd>F2</kbd></td><td>Rouvrir le guide</td></tr>
+      </table>
+    </article>
+
+    <article id="g-jeux">
+      <h3>Ajouter tes jeux</h3>
+      <p>Chaque console a son propre guide pour ajouter tes jeux en quelques clics. <b>Il s'ouvre tout seul la première fois que tu lances la console</b> ; ensuite, touche <kbd>F2</kbd>.</p>
+      <ul>
+        <li><b>Choisir tes fichiers</b> depuis le guide ;</li>
+        <li><b>les glisser</b> directement sur la fenêtre de la console ;</li>
+        <li>ou <b>les copier</b> dans le dossier de jeux de la console.</li>
+      </ul>
+      <p>Les formats acceptés par chaque console sont dans <a href="#g-formats"><b>Formats par console</b></a>.</p>
+    </article>
+
+    <article id="g-shop">
+      <h3>Le shop</h3>
+      <p>Chaque console a sa boutique intégrée. Elle connaît toute la bibliothèque de la console et installe aussi des « recomps » : des jeux recompilés pour tourner nativement sur PC. <b>Tu fournis seulement ta copie du jeu</b> : le shop ne télécharge ni ne distribue jamais le jeu original.</p>
+      <ol>
+        <li>Ouvre la boutique de la console.</li>
+        <li>Choisis un jeu et clique sur <b>Installer</b> : le shop récupère l'outil ou l'émulateur nécessaire.</li>
+        <li>Donne ton fichier de jeu (ROM ou ISO).</li>
+        <li>Le jeu apparaît sur l'accueil de la console dès qu'il est prêt.</li>
+      </ol>
+    </article>
+
+    <article id="g-formats">
+      <h3>Formats par console</h3>
+      <table>
+        <tr><th>Console</th><th>Fichiers acceptés</th></tr>
+        <tr><td>Nintendo Switch 2</td><td><code>.nsp</code>, <code>.xci</code>, ainsi que <code>.gb</code>, <code>.gbc</code>, <code>.gba</code>, <code>.nds</code>, <code>.3ds</code></td></tr>
+        <tr><td>PlayStation 5</td><td><code>.iso</code>, <code>.cso</code>, <code>.cue</code>, <code>.chd</code>, <code>.pbp</code></td></tr>
+        <tr><td>PlayStation 4</td><td>Le dossier de chaque jeu installé (<code>CUSA…</code>, avec <code>eboot.bin</code>)</td></tr>
+        <tr><td>Xbox Series X</td><td>Jeux Xbox originale : <code>.iso</code>, <code>.xiso</code></td></tr>
+        <tr><td>Xbox 360</td><td><code>.iso</code>, <code>.xex</code>, <code>.zar</code>, ou le dossier d'un jeu extrait</td></tr>
+        <tr><td>Nintendo 3DS</td><td><code>.3ds</code>, <code>.cia</code>, <code>.cxi</code>, et <code>.nds</code> pour la DS</td></tr>
+        <tr><td>Wii</td><td><code>.iso</code>, <code>.wbfs</code>, <code>.rvz</code>, <code>.wad</code></td></tr>
+        <tr><td>GameCube</td><td><code>.iso</code>, <code>.gcm</code>, <code>.rvz</code></td></tr>
+        <tr><td>Dreamcast</td><td><code>.gdi</code>, <code>.chd</code>, <code>.cdi</code>, <code>.cue</code> (un dossier par jeu pour un <code>.gdi</code> et ses pistes)</td></tr>
+        <tr><td>PSP</td><td><code>.iso</code>, <code>.cso</code></td></tr>
+        <tr><td>Super Nintendo</td><td><code>.sfc</code>, <code>.smc</code></td></tr>
+      </table>
+      <p style="margin-top:14px">Une jaquette ? Pose une image du même nom à côté du jeu (par exemple <code>Jeu.iso</code> et <code>Jeu.jpg</code>).</p>
+    </article>
+
+    <article id="g-emu">
+      <h3>Émulateurs et BIOS</h3>
+      <p>Chaque console lance ses jeux avec son émulateur. <b>Ceux qui manquent s'installent depuis la boutique de la console</b> : par exemple Flycast pour la Dreamcast, Xenia Canary pour la Xbox 360 et shadPS4 pour la PS4.</p>
+      <p>La Xbox Series X lance les jeux Xbox originale et <b>demande le BIOS de ta propre console</b> (non fourni) : le fichier MCPX et le BIOS flash, extraits de ta console. Pour la Dreamcast, le BIOS est facultatif.</p>
+    </article>
+
+    <article id="g-inclus">
+      <h3>Ce qui est inclus</h3>
+      <p>Console Launcher est <b>un menu</b> : il lance ce que tu possèdes, avec ton propre fichier de jeu. Il ne contient, ne télécharge et ne distribue <b>aucun jeu</b>, ni clé, firmware ou BIOS de console.</p>
+      <p>Fichiers de jeu, clés et firmwares s'obtiennent uniquement à partir de ce que tu possèdes : extraits de tes propres jeux et de ta propre console.</p>
+    </article>
+
+    <article id="g-aide">
+      <h3>Dépannage</h3>
+      <table>
+        <tr><th>Problème</th><th>Que faire</th></tr>
+        <tr><td>Un jeu n'apparaît pas</td><td>Vérifie son format dans <a href="#g-formats"><b>Formats par console</b></a>, puis ajoute-le avec le guide de la console (<kbd>F2</kbd>).</td></tr>
+        <tr><td>La manette ne répond pas</td><td>Appuie sur un bouton pour la réveiller.</td></tr>
+        <tr><td>Linux : l'AppImage ne démarre pas</td><td>Installe <code>libfuse2t64</code> : <code>sudo apt install libfuse2t64</code></td></tr>
+        <tr><td>Un émulateur ne démarre pas</td><td>Réinstalle-le depuis la boutique de la console. S'il se ferme au chargement, essaie un autre moteur graphique dans ses réglages (Vulkan plutôt qu'OpenGL).</td></tr>
+        <tr><td>Signaler un bug</td><td>Ouvre un ticket sur GitHub avec ta version de Windows ou de Linux, ce que tu as fait et ce qui s'est passé.</td></tr>
+      </table>
+    </article>
+  </div>
+</dialog>
+
+<script>
+  const consoles = [
+    ["switch2", "Nintendo Switch 2"], ["ps5", "PlayStation 5"], ["ps4", "PlayStation 4"], ["xbox", "Xbox Series X"], ["xbox360", "Xbox 360"],
+    ["3ds", "Nintendo 3DS"], ["wii", "Wii"], ["gamecube", "GameCube"], ["dreamcast", "Dreamcast"], ["psp", "PSP"], ["snes", "Super Nintendo"],
+  ];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Vidéo : remplace la capture du hub une fois celle-ci redressée (voir onScroll), sans son au départ
+  const film = document.getElementById("film"), sound = document.getElementById("sound");
+  if (still) { film.controls = true; film.parentElement.classList.add("live"); }
+  function setLive(on) {
+    const hubEl = film.parentElement;
+    if (on === hubEl.classList.contains("live")) return;
+    hubEl.classList.toggle("live", on);
+    if (on) { film.currentTime = 0; film.play().catch(() => {}); }
+    else { film.pause(); film.muted = true; sound.textContent = "Activer le son"; sound.setAttribute("aria-pressed", false); }
+  }
+  sound.onclick = () => {
+    film.muted = !film.muted;
+    if (!film.muted) film.play().catch(() => {});
+    sound.textContent = film.muted ? "Activer le son" : "Couper le son";
+    sound.setAttribute("aria-pressed", !film.muted);
+  };
+
+  // Carrousel : une image par menu, points, flèches, défilement auto mis en pause au survol
+  const slides = document.getElementById("slides"), dots = document.getElementById("dots"), who = document.getElementById("who");
+  const imgs = consoles.map(([id, label], i) => {
+    const img = document.createElement("img");
+    img.src = `menus/${id}.jpg?v=7`; img.alt = `Menu ${label} recréé dans Console Launcher`;
+    if (i) img.loading = "lazy";
+    slides.appendChild(img);
+    const d = document.createElement("button");
+    d.setAttribute("role", "tab"); d.setAttribute("aria-label", label);
+    d.onclick = () => show(i);
+    dots.appendChild(d);
+    return img;
+  });
+  let cur = -1;
+  function show(i) {
+    i = (i + consoles.length) % consoles.length;
+    imgs.forEach((im, j) => { im.classList.toggle("on", j === i); im.classList.toggle("gone", j === cur && j !== i); });
+    [...dots.children].forEach((d, j) => { d.classList.toggle("on", j === i); d.setAttribute("aria-selected", j === i); });
+    who.innerHTML = `<img src="logos/${consoles[i][0]}.png" alt="">${consoles[i][1]}`;
+    who.classList.remove("swap"); void who.offsetWidth; who.classList.add("swap");
+    cur = i;
+  }
+  document.getElementById("prev").onclick = () => show(cur - 1);
+  document.getElementById("next").onclick = () => show(cur + 1);
+  show(0);
+  // Défilement auto : quand le point actif a fini de se remplir (5 s, en pause au survol), on passe au suivant
+  if (!still) dots.addEventListener("animationend", e => { if (e.animationName === "tick") show(cur + 1); });
+
+  // Halo qui suit la souris sur les panneaux gris
+  document.querySelectorAll(".panel").forEach(p => p.addEventListener("pointermove", e => {
+    const r = p.getBoundingClientRect();
+    p.style.setProperty("--mx", `${e.clientX - r.left}px`); p.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }));
+
+  // Texte de présentation : un span par mot pour les allumer au défilement
+  const intro = document.querySelector(".intro p");
+  (function wrap(node) {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) n.replaceWith(...n.textContent.split(/(\s+)/).map(t => {
+        if (!t.trim()) return document.createTextNode(t);
+        const s = document.createElement("span"); s.className = "w"; s.textContent = t; return s;
+      }));
+      else wrap(n);
+    });
+  })(intro);
+  const words = intro.querySelectorAll(".w");
+
+  // Cascade : numéro de chaque étape et ligne de fiche
+  document.querySelectorAll(".block li").forEach((li, i) => li.style.setProperty("--i", i));
+  document.querySelectorAll(".specs dt, .specs dd").forEach((el, i) => el.style.setProperty("--i", i >> 1));
+  const finale = document.querySelector(".get-it h2");
+
+  // Glisser sur mobile
+  let x0 = null;
+  slides.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  slides.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+
+  // En-tête opaque après le haut de page, hub qui se redresse en défilant
+  const header = document.getElementById("top"), hub = document.querySelector(".hero .hub");
+  function onScroll() {
+    header.classList.toggle("solid", scrollY > 40);
+    if (still) return;
+    // Comme au départ : la capture pivote par le haut et se redresse, puis la vidéo la remplace
+    const deg = Math.max(0, 18 - scrollY / 18);
+    hub.style.transform = `perspective(1600px) rotateX(${deg}deg)`;
+    const r0 = hub.getBoundingClientRect();
+    setLive(deg <= 4 && r0.bottom > 0 && r0.top < innerHeight); // presque droite et visible
+    // Mots allumés selon la position du texte dans l'écran
+    const r = intro.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (innerHeight * .5)));
+    words.forEach((w, i) => w.classList.toggle("lit", i < p * words.length));
+    const f = finale.getBoundingClientRect();
+    finale.style.setProperty("--g", Math.min(1, Math.max(0, (innerHeight - f.top) / (innerHeight * .6))).toFixed(3));
+  }
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Guide : fenêtre plein écran (Échap la ferme), lien direct avec #guide
+  const guide = document.getElementById("guide"), gMain = guide.querySelector(".g-main"), gLinks = [...guide.querySelectorAll(".g-side a")];
+  function openGuide() { if (!guide.open) { guide.showModal(); document.body.classList.add("locked"); gMain.dispatchEvent(new Event("scroll")); } }
+  document.getElementById("openGuide").onclick = openGuide;
+  document.querySelectorAll(".openG").forEach(a => a.onclick = e => { e.preventDefault(); openGuide(); });
+  document.getElementById("closeGuide").onclick = () => guide.close();
+  guide.addEventListener("close", () => { document.body.classList.remove("locked"); if (location.hash.startsWith("#g")) history.replaceState(null, "", location.pathname); });
+  // Liens du sommaire et liens internes : défilent dans le guide sans toucher à la page
+  guide.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#g-"]'); if (!a) return;
+    e.preventDefault(); guide.querySelector(a.getAttribute("href")).scrollIntoView({ behavior: still ? "auto" : "smooth" });
+  });
+  // Rubrique en cours surlignée dans le sommaire
+  gMain.addEventListener("scroll", () => {
+    let cur = gLinks[0];
+    gLinks.forEach(a => { if (guide.querySelector(a.getAttribute("href")).getBoundingClientRect().top < innerHeight * .35) cur = a; });
+    gLinks.forEach(a => a.classList.toggle("on", a === cur));
+  }, { passive: true });
+  if (location.hash === "#guide") openGuide();
+
+  // Logos des consoles : fiche technique et bande qui défile (la liste deux fois, pour une boucle sans à-coup)
+  document.getElementById("specLogos").innerHTML = consoles.map(([id, label], i) => `<img src="logos/${id}.png" alt="${label}" title="${label}" style="--i:${i}">`).join("");
+  const beltItems = consoles.map(([id, label]) => `<img src="logos/${id}.png" alt="">${label}`);
+  document.getElementById("belt").innerHTML = beltItems.map(h => `<span>${h}</span>`).join("") + beltItems.map(h => `<span aria-hidden="true">${h}</span>`).join("");
+
+  // Capture du shop : légère inclinaison vers la souris
+  const shopPanel = document.querySelector(".block .panel");
+  if (!still) {
+    shopPanel.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = shopPanel.getBoundingClientRect();
+      shopPanel.style.setProperty("--ty", `${((e.clientX - r.left) / r.width - .5) * 8}deg`); shopPanel.style.setProperty("--tx", `${((e.clientY - r.top) / r.height - .5) * -6}deg`); });
+    shopPanel.addEventListener("pointerleave", () => { shopPanel.style.setProperty("--tx", "0deg"); shopPanel.style.setProperty("--ty", "0deg"); });
+  }
+
+  // Apparition au défilement
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".rise").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

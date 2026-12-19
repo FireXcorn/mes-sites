@@ -16,6 +16,11 @@ Landing page d'un outil d'automatisation. → [Voir le site](https://firexcorn.g
 
 Site de Freefall, agent voix pour Mac. → [Voir le site](https://firexcorn.github.io/mes-sites/freefall/)
 
+## Console Launcher
+[![Console Launcher](captures/launcher.png)](https://firexcorn.github.io/mes-sites/launcher/)
+
+Site de Console Launcher, un hub qui réunit tes consoles recréées. → [Voir le site](https://firexcorn.github.io/mes-sites/launcher/)
+
 ---
 
 Pour ajouter un site : copier son dossier ici, ajouter sa capture dans `captures/`, une section ici et une carte dans `index.html`, puis commit et push.
