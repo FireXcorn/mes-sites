@@ -533,9 +533,12 @@ footer :focus-visible{outline-color:#fff}
     <p class="mail">Ou écrivez directement&nbsp;:<a class="tlink" href="mailto:alimoez889@gmail.com">alimoez889@gmail.com</a></p>
     <!-- [À FOURNIR : numéro de téléphone (lien tel:), si vous voulez l'afficher] -->
   </div>
-  <form class="cform" name="contact" method="POST" action="/merci.html" data-netlify="true" netlify-honeypot="site-web-bot">
-    <input type="hidden" name="form-name" value="contact">
-    <p class="hp"><label>Ne pas remplir <input name="site-web-bot" tabindex="-1" autocomplete="off"></label></p>
+  <form class="cform" name="contact" method="POST" action="https://formsubmit.co/alimoez889@gmail.com">
+    <input type="hidden" name="_subject" value="Nouvelle demande depuis le site Agence Web">
+    <input type="hidden" name="_next" value="https://firexcorn.github.io/mes-sites/agence/merci.html">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <p class="hp"><label>Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
     <fieldset class="full"><legend>Votre demande</legend>
       <div class="choices">
         <label><input type="radio" name="demande" value="Création d'un site" checked><span>Création d'un site</span></label>
@@ -648,15 +651,15 @@ $('.fleches').addEventListener('click',e=>{const b=e.target.closest('button');if
 document.addEventListener('click',e=>{const a=e.target.closest('[data-need]');if(!a)return;
   const r=$(`input[name=demande][value="${a.dataset.need}"]`);if(r)r.checked=true});
 
-// form: sent to Netlify in the background, the button morphs into a loader then a check
-// shortcut: any http host that is not a Claude preview or localhost counts as live; adjust if hosted elsewhere than Netlify
+// form: sent to FormSubmit in the background (first message triggers an activation email), the button morphs into a loader then a check
+// shortcut: any http host that is not a Claude preview or localhost counts as live; the form posts to FormSubmit, so the host does not matter
 const live=location.protocol.startsWith('http')&&!/claude|anthropic|usercontent|localhost|127\.0\.0\.1/i.test(location.hostname);
 const form=$('form.cform'),btn=form.querySelector('.morph'),lbl=btn.querySelector('.lbl'),ok=form.querySelector('.ok');
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   btn.style.width=btn.offsetWidth+'px';btn.offsetWidth;btn.style.width='52px';btn.dataset.state='sending';btn.disabled=true;
   let sent=!live;
-  if(live){try{sent=(await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form))})).ok}catch{}}
+  if(live){try{const r=await fetch('https://formsubmit.co/ajax/alimoez889@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});sent=r.ok&&String((await r.json()).success)==='true'}catch{}}
   else await new Promise(r=>setTimeout(r,900));
   if(!sent){btn.dataset.state='';btn.style.width='';btn.disabled=false;return form.submit()} // network failed: fall back to the normal post and the thank-you page
   lbl.textContent='Demande envoyée ✓';btn.dataset.state='done';btn.style.width='';
