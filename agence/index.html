@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agence Web, création de sites</title>
-<meta name="claude:search" content="Site d'une agence de création de sites web pour commerces et artisans. Haut de page construit autour d'une étiquette de prix jaune (100 €, 300 €, 15 € par mois, nom de domaine, TVA non applicable), ce que l'agence ne promettra jamais, les services en lignes, l'étude de cas Console Launcher, un tableau comparatif des prix, la méthode en quatre délais, un audit gratuit, une FAQ et un formulaire de contact.">
+<meta name="claude:search" content="Site d'une agence de création de sites web pour commerces et artisans. Haut de page construit autour d'une étiquette de prix jaune (100 €, 300 €, 15 € par mois, nom de domaine, TVA non applicable), ce que l'agence ne promettra jamais, les services en lignes, les créations en carrousel (Scouting Lab, la maquette Freefall et Console Launcher), un tableau comparatif des prix, la méthode en quatre délais, un audit gratuit, une FAQ et un formulaire de contact.">
 <meta name="description" content="Sites web pour commerces et artisans, partout dans le monde. Maquette offerte avant tout paiement, site en ligne en 7 jours, dès 100 €.">
 <link rel="canonical" href="https://firexcorn.github.io/mes-sites/agence/">
 <meta name="theme-color" content="#ffffff">
@@ -124,11 +124,38 @@ dialog.menu nav a{padding:12px 0;border-bottom:1px solid var(--line);font:600 30
 .srow .fact small{display:block;margin-top:8px;font:400 14px/1.4 "Radio Canada",system-ui,sans-serif;letter-spacing:0;color:var(--muted)}
 .search{display:inline-block;padding:10px 14px;border:1px solid var(--muted);font-size:16px}
 
-/* case study */
-.shot{display:block;border:1px solid var(--line);margin-bottom:32px}
-.facts div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
-.facts dt{color:var(--muted)}
-#realisation h3{margin-bottom:16px}
+/* creations: a native sideways scroll (swipe, trackpad, keyboard); arrows and line are added on top */
+.tete{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
+.tete h2{margin:0}
+.fleches{display:flex;gap:8px}
+.fleches .btn{width:52px;padding:0}
+.fleches .btn:first-child svg{transform:scaleX(-1)}
+.carr{--cote:max(var(--pad),calc((100% - 1280px)/2 + var(--pad)));display:flex;gap:24px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--cote);padding:0 var(--cote) 12px}
+/* a slide always fits the screen height, caption included */
+.case{position:relative;flex:none;width:min(940px,84vw,max(420px,(100svh - 290px)*1.674));scroll-snap-align:center}
+.case:first-child{scroll-snap-align:start}
+.case:last-child{scroll-snap-align:end}
+.case img{width:100%;border:1px solid var(--line)}
+.cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;padding-top:16px}
+.cap .tlink{margin-left:auto}
+.case .tlink::after{content:"";position:absolute;inset:0}
+.fil{height:2px;margin-top:16px;background:var(--line)}
+.fil i{display:block;height:100%;background:var(--ink)}
+/* .on is set by the script: without it every slide keeps its caption, the scrollbar shows and the controls stay out */
+.carr:has(.on){scrollbar-width:none}
+#realisation:not(:has(.on)) :is(.fleches,.fil){visibility:hidden}
+.carr:has(.on) .case:not(.on) .cap{opacity:0}
+.carr:has(.on) .case:not(.on) img{transform:scale(.94)}
+.fx .carr{scroll-behavior:smooth}
+.fx .case img{transition:transform 500ms var(--ease)}
+.fx .cap{transition:opacity 300ms var(--ease)}
+@media(hover:hover) and (pointer:fine){.case:hover .tlink{text-decoration-thickness:2px}}
+@media(max-width:600px){
+  .fleches .btn{width:44px;min-height:44px}
+  .carr{gap:12px}
+  .case{width:min(84vw,420px)}
+  .cap .tlink{flex-basis:100%}
+}
 
 /* prices: one comparison table */
 .tw{overflow-x:auto}
@@ -241,8 +268,6 @@ footer :focus-visible{outline-color:#fff}
 .fx .srow::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 900ms var(--ease);transition-delay:calc(var(--i,0)*90ms)}
 .fx .srow>*{opacity:0;transform:translateY(16px);transition:opacity 600ms var(--ease),transform 700ms var(--ease);transition-delay:calc(var(--i,0)*90ms + 200ms)}
 .fx .srow.in::before{transform:none}.fx .srow.in>*{opacity:1;transform:none}
-/* the real site straightens as it comes into view (desktop) */
-.shot{transform-origin:50% 100%}
 /* prices roll up from their line */
 .fx .roll{display:inline-block;overflow:hidden;vertical-align:bottom}
 .fx .roll>span{display:inline-block;transform:translateY(105%);transition:transform 900ms var(--spring);transition-delay:calc(var(--d,0)*120ms)}
@@ -344,13 +369,13 @@ footer :focus-visible{outline-color:#fff}
 <a class="skip" href="#contenu">Aller au contenu</a>
 <nav class="top" aria-label="Menu principal"><div class="wrap">
   <a class="logo" href="#top" aria-label="Agence Web, accueil"><i></i>Agence Web</a>
-  <div class="links"><a href="#services">Services</a><a href="#realisation">Réalisation</a><a href="#formules">Prix</a><a href="#audit">Audit gratuit</a><a href="/mes-sites/agence/guides/">Guides</a></div>
+  <div class="links"><a href="#services">Services</a><a href="#realisation">Créations</a><a href="#formules">Prix</a><a href="#audit">Audit gratuit</a><a href="/mes-sites/agence/guides/">Guides</a></div>
   <a class="btn go" href="#contact" data-need="Création d'un site">Demander ma maquette</a>
   <button class="burger" type="button" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false"><span></span></button>
 </div></nav>
 <dialog class="menu" id="menu" aria-label="Menu">
   <div class="row"><span class="logo" style="margin:0"><i></i>Agence Web</span><button class="close" type="button" aria-label="Fermer le menu">×</button></div>
-  <nav aria-label="Menu mobile"><a href="#services">Services</a><a href="#realisation">Réalisation</a><a href="#formules">Prix</a><a href="#methode">Méthode</a><a href="#audit">Audit gratuit</a><a href="#questions">Questions</a><a href="/mes-sites/agence/guides/">Guides</a></nav>
+  <nav aria-label="Menu mobile"><a href="#services">Services</a><a href="#realisation">Créations</a><a href="#formules">Prix</a><a href="#methode">Méthode</a><a href="#audit">Audit gratuit</a><a href="#questions">Questions</a><a href="/mes-sites/agence/guides/">Guides</a></nav>
   <a class="btn go" href="#contact" data-need="Création d'un site" style="width:100%">Demander ma maquette</a>
 </dialog>
 
@@ -412,19 +437,27 @@ footer :focus-visible{outline-color:#fff}
   </div>
 </div></section>
 
-<section id="realisation"><div class="wrap">
-  <h2>Un vrai site, en ligne.</h2>
-  <a class="shot" href="https://firexcorn.github.io/console-launcher-site/" target="_blank" rel="noopener"><img src="img/launcher-1440.webp" alt="Page d'accueil du site Console Launcher, réalisé par Agence Web" width="1440" height="860" loading="lazy"></a>
-  <div class="col">
-    <h3>Console Launcher</h3>
-    
-    <dl class="facts">
-      <div><dt>Besoin</dt><dd>Faire comprendre et télécharger un logiciel.</dd></div>
-      <div><dt>Résultat</dt><dd>Une page claire, rapide sur téléphone, avec le bouton de téléchargement toujours visible.</dd></div>
-    </dl>
-    <a class="tlink" href="https://firexcorn.github.io/console-launcher-site/" target="_blank" rel="noopener">Visiter le site</a>
+<section id="realisation">
+  <div class="wrap tete">
+    <h2>Mes créations.</h2>
+    <div class="fleches"><button class="btn line" type="button" value="-1" aria-label="Création précédente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button><button class="btn line" type="button" value="1" aria-label="Création suivante"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button></div>
   </div>
-</div></section>
+  <div class="carr" role="group" aria-label="Mes créations, à faire défiler">
+    <article class="case">
+      <img src="img/scouting-lab-1440.webp" alt="Page d'accueil du site Scouting Lab, refonte réalisée par Agence Web" width="1440" height="860" loading="lazy">
+      <div class="cap"><h3>Scouting Lab</h3><p class="mut">refonte</p><a class="tlink" href="https://scouting-lab.com/fr" target="_blank" rel="noopener" aria-label="Visiter le site Scouting Lab">Visiter le site</a></div>
+    </article>
+    <article class="case">
+      <img src="img/freefall-1440.webp" alt="Page d'accueil de la maquette du site Freefall, réalisée par Agence Web" width="1440" height="860" loading="lazy">
+      <div class="cap"><h3>Freefall</h3><p class="mut">maquette non officielle</p><a class="tlink" href="https://firexcorn.github.io/freefall-maquette/" target="_blank" rel="noopener" aria-label="Visiter le site Freefall">Visiter le site</a></div>
+    </article>
+    <article class="case">
+      <img src="img/launcher-1440.webp" alt="Page d'accueil du site Console Launcher, réalisé par Agence Web" width="1440" height="860" loading="lazy">
+      <div class="cap"><h3>Console Launcher</h3><p class="mut">site vitrine</p><a class="tlink" href="https://firexcorn.github.io/console-launcher-site/" target="_blank" rel="noopener" aria-label="Visiter le site Console Launcher">Visiter le site</a></div>
+    </article>
+  </div>
+  <div class="wrap"><div class="fil" aria-hidden="true"><i></i></div></div>
+</section>
 
 <section id="formules"><div class="wrap">
   <h2>Des prix clairs, pour démarrer.</h2>
@@ -532,7 +565,7 @@ footer :focus-visible{outline-color:#fff}
       <a class="tlink" href="mailto:alimoez889@gmail.com">alimoez889@gmail.com</a>
     </div>
     <div>
-      <nav class="fnav" aria-label="Pied de page"><a href="#services">Services</a><a href="#realisation">Réalisation</a><a href="#formules">Prix</a><a href="#audit">Audit gratuit</a><a href="/mes-sites/agence/guides/">Guides</a><a href="#contact">Contact</a></nav>
+      <nav class="fnav" aria-label="Pied de page"><a href="#services">Services</a><a href="#realisation">Créations</a><a href="#formules">Prix</a><a href="#audit">Audit gratuit</a><a href="/mes-sites/agence/guides/">Guides</a><a href="#contact">Contact</a></nav>
       <details><summary>Mentions légales</summary>
         <p>Éditeur&nbsp;: Agence Web, entrepreneur individuel. Nom et prénom&nbsp;: à compléter. SIRET&nbsp;: à compléter. Adresse&nbsp;: Aulnay-sous-Bois (93600). Contact&nbsp;: <a href="mailto:alimoez889@gmail.com">alimoez889@gmail.com</a>.<br>
         Hébergeur&nbsp;: Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.<br>
@@ -598,18 +631,18 @@ if(document.documentElement.classList.contains('fx')){
   extra.set($('.report'),()=>{const t0=performance.now(),dur=1100;
     const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);num.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(tick)};
     num.textContent='0';requestAnimationFrame(tick)});
-
-  // the real site straightens as it scrolls into view (desktop only)
-  const shot=$('.shot'),wide=matchMedia('(min-width:861px)');
-  let ticking=false;
-  const tilt=()=>{ticking=false;
-    if(!wide.matches){shot.style.transform='';return}
-    const r=shot.getBoundingClientRect(),vh=innerHeight;
-    const k=Math.min(1,Math.max(0,(vh-r.top)/(vh*.75)));   // 0 when it enters, 1 once well inside
-    shot.style.transform=`perspective(1600px) rotateX(${(1-k)*12}deg) scale(${.94+.06*k})`};
-  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(tilt)}},{passive:true});
-  addEventListener('resize',tilt);tilt();
 }
+
+// creations: the arrows aim at a slide, the line follows the scroll; a click on any image opens its site (plain link)
+const carr=$('.carr'),cases=[...carr.children],last=cases.length-1,fil=$('.fil i');let at=0,settle;
+const room=()=>carr.scrollWidth-carr.clientWidth;
+const follow=()=>{const p=carr.scrollLeft/room()*last,near=Math.round(p);
+  cases.forEach((c,i)=>c.classList.toggle('on',i===near));fil.style.transform=`translateX(${p*100}%)`;
+  clearTimeout(settle);settle=setTimeout(()=>at=near,150)};
+const goTo=i=>{at=(i+cases.length)%cases.length;carr.scrollTo({left:at/last*room()})};
+fil.style.width=100/cases.length+'%';follow();
+carr.addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);
+$('.fleches').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTo(at+Number(b.value))});
 
 // any button with data-need pre-selects the request type
 document.addEventListener('click',e=>{const a=e.target.closest('[data-need]');if(!a)return;
