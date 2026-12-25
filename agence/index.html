@@ -301,12 +301,13 @@ footer :focus-visible{outline-color:#fff}
   .suivi{grid-template-columns:1fr auto}
   .suivi p:not(.big),.suivi .btn{grid-column:1/-1}
 }
+/* the full menu needs about 700px: below that its links move into the burger, the button stays */
+@media(max-width:720px){.links{display:none}.burger{display:block}}
 @media(max-width:600px){
   body{font-size:16px}
   section{padding:64px 0 48px}
   h2{font-size:30px}
-  .links,nav.top .btn{display:none}
-  .burger{display:block}
+  nav.top .btn{display:none}
   nav.top .wrap{height:60px}
   .hero{padding:32px 0 64px}
   h1{font-size:36px}
